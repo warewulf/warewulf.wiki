@@ -1,1 +1,0 @@
-Big Image FAQ
