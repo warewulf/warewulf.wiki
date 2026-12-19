@@ -1,6 +1,6 @@
 # Theme: Security and secrets
 
-> Last reviewed: 2026-12-04 · [Open security issues](https://github.com/warewulf/warewulf/issues?q=is%3Aopen+label%3Asecurity)
+> Last reviewed: 2026-12-19 · [Open security issues](https://github.com/warewulf/warewulf/issues?q=is%3Aopen+label%3Asecurity)
 
 ## Goal
 
@@ -19,13 +19,13 @@ REST API is a separate future request, [#1988](https://github.com/warewulf/warew
 
 **[v4.7.4](Release-v4.7.4): fix unsafe file handling**
 
-- [#2385](https://github.com/warewulf/warewulf/issues/2385) Node overlay build writes through a symlink left by an earlier overlay
+- [#2385](https://github.com/warewulf/warewulf/issues/2385) Node overlay build writes through a symlink left by an earlier overlay, with 🔄 [#2393](https://github.com/warewulf/warewulf/pull/2393)
 - [#2040](https://github.com/warewulf/warewulf/issues/2040) API returns a 500 internal server error for dangling symlinks
 
 **[v4.8.0](Release-v4.8.0): attestation, secure overlays, secrets in `nodes.conf`**
 
 - ✅ [#2136](https://github.com/warewulf/warewulf/pull/2136) TPM based security: openSUSE's v4.8.0 priority.
-- 🔄 [#2289](https://github.com/warewulf/warewulf/pull/2289) Secure system overlays: CIQ's v4.8.0 priority.
+- ✅ [#2289](https://github.com/warewulf/warewulf/pull/2289) Secure system overlays: CIQ's v4.8.0 priority.
 - [#2378](https://github.com/warewulf/warewulf/issues/2378) vault: encrypt secrets in overlay templates, with 🔄 [#2379](https://github.com/warewulf/warewulf/pull/2379) wwctl: add vault encryption for overlay templates
 - [#2389](https://github.com/warewulf/warewulf/issues/2389) Store SSH host keys in nodes.conf (resources) instead of /etc/warewulf/keys
   - By default, keys are generated in the `default` profile. `--profile` and
@@ -41,7 +41,7 @@ REST API is a separate future request, [#1988](https://github.com/warewulf/warew
 - [#2322](https://github.com/warewulf/warewulf/issues/2322) Generate per-node SSH host keys (optionally signed by a cluster host CA): builds on [#2389](https://github.com/warewulf/warewulf/issues/2389).
 - [#2325](https://github.com/warewulf/warewulf/issues/2325) Make shipped `warewulf.conf` defaults secure: `secure: true` and no `no_root_squash`: changes shipped defaults, so it needs a major release.
 - Items that could move into a v4.x feature release:
-  - [#2317](https://github.com/warewulf/warewulf/issues/2317) Add a SECURITY.md and enable private vulnerability reporting
+  - ✅ [#2317](https://github.com/warewulf/warewulf/issues/2317) Add a SECURITY.md and enable private vulnerability reporting: done by [#2413](https://github.com/warewulf/warewulf/pull/2413), on `main` for v4.8.0
   - [#2318](https://github.com/warewulf/warewulf/issues/2318) Verify OCI image signatures and record the source digest on `wwctl image import`
   - [#2320](https://github.com/warewulf/warewulf/issues/2320) Audit trail for administrative changes (wwctl and REST API)
   - [#2327](https://github.com/warewulf/warewulf/issues/2327) Sandbox warewulfd with systemd hardening and set HTTP server timeouts
@@ -51,6 +51,8 @@ REST API is a separate future request, [#1988](https://github.com/warewulf/warew
 
 ## Decisions
 
+- **`SECURITY.md` and private vulnerability reporting** ([#2317](https://github.com/warewulf/warewulf/issues/2317)) were done
+  now rather than waiting for v5.0: ✅ [#2413](https://github.com/warewulf/warewulf/pull/2413).
 - **Vault encryption is retargeted.** It started as encrypting secrets inside
   overlay templates ([#2378](https://github.com/warewulf/warewulf/issues/2378) / [#2379](https://github.com/warewulf/warewulf/pull/2379)). The direction now is to encrypt secrets
   stored in `nodes.conf`, so templates read secrets from node data rather than
@@ -61,8 +63,6 @@ REST API is a separate future request, [#1988](https://github.com/warewulf/warew
 
 ## Open questions
 
-- Should [#2317](https://github.com/warewulf/warewulf/issues/2317) (SECURITY.md and private vulnerability reporting) happen now?
-  It is a project change, not a code change.
 - Does secure-by-default ([#2325](https://github.com/warewulf/warewulf/issues/2325)) have to wait for v5? It could be announced
   as a deprecation in v4.9.0.
 

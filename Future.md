@@ -1,6 +1,6 @@
 # Future
 
-> [Milestone](https://github.com/warewulf/warewulf/milestone/9) · [Open issues](https://github.com/warewulf/warewulf/issues?q=is%3Aopen+is%3Aissue+milestone%3A__future__) · [Open PRs](https://github.com/warewulf/warewulf/pulls?q=is%3Aopen+is%3Apr+milestone%3A__future__) · Due: not set · Last reviewed: 2026-12-04
+> [Milestone](https://github.com/warewulf/warewulf/milestone/9) · [Open issues](https://github.com/warewulf/warewulf/issues?q=is%3Aopen+is%3Aissue+milestone%3A__future__) · [Open PRs](https://github.com/warewulf/warewulf/pulls?q=is%3Aopen+is%3Apr+milestone%3A__future__) · Due: not set · Last reviewed: 2026-12-19
 
 The `__future__` milestone holds requests that are valid but not scheduled for
 any release. An issue here is not rejected. It means no one has committed to

@@ -1,6 +1,6 @@
 # v4.8.2
 
-> [Milestone](https://github.com/warewulf/warewulf/milestone/33) · [Open issues](https://github.com/warewulf/warewulf/issues?q=is%3Aopen+is%3Aissue+milestone%3Av4.8.2) · [Open PRs](https://github.com/warewulf/warewulf/pulls?q=is%3Aopen+is%3Apr+milestone%3Av4.8.2) · Due: 2027-06-30 · Last reviewed: 2026-12-04
+> [Milestone](https://github.com/warewulf/warewulf/milestone/33) · [Open issues](https://github.com/warewulf/warewulf/issues?q=is%3Aopen+is%3Aissue+milestone%3Av4.8.2) · [Open PRs](https://github.com/warewulf/warewulf/pulls?q=is%3Aopen+is%3Apr+milestone%3Av4.8.2) · Due: 2027-06-30 · Last reviewed: 2026-12-19
 
 **This is the last planned v4.8.x release.** v4.8.x releases end once
 [v4.9.0](Release-v4.9.0) ships. It holds fixes that don't change behaviour:
@@ -16,7 +16,7 @@
 - [#1600](https://github.com/warewulf/warewulf/issues/1600) building overlays during boot can cause boot failures
 - [#1611](https://github.com/warewulf/warewulf/issues/1611) configure tftpd root from warewulf.conf:tftproot
 - [#1906](https://github.com/warewulf/warewulf/issues/1906) wwctl image shell give a WARN if /etc/resolv.conf is not present in the image and doesn't mount it
-- [#2039](https://github.com/warewulf/warewulf/issues/2039) wwctl image exec --bind doesn't work for subdirs
+- [#2039](https://github.com/warewulf/warewulf/issues/2039) wwctl image exec --bind doesn't work for subdirs (🔄 draft PR [#2395](https://github.com/warewulf/warewulf/pull/2395))
 
 ## Notes
 

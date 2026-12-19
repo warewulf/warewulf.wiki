@@ -1,6 +1,6 @@
 # v5.0
 
-> [Milestone](https://github.com/warewulf/warewulf/milestone/21) · [Open issues](https://github.com/warewulf/warewulf/issues?q=is%3Aopen+is%3Aissue+milestone%3Av5.0) · [Open PRs](https://github.com/warewulf/warewulf/pulls?q=is%3Aopen+is%3Apr+milestone%3Av5.0) · Due: not set · Last reviewed: 2026-12-04
+> [Milestone](https://github.com/warewulf/warewulf/milestone/21) · [Open issues](https://github.com/warewulf/warewulf/issues?q=is%3Aopen+is%3Aissue+milestone%3Av5.0) · [Open PRs](https://github.com/warewulf/warewulf/pulls?q=is%3Aopen+is%3Apr+milestone%3Av5.0) · Due: not set · Last reviewed: 2026-12-19
 
 The next major release. v5.0 is where Warewulf may break compatibility:
 - Preview features become stable.
@@ -17,7 +17,7 @@ The 6 May 2026 meeting split them into **pre**, things to land before v5, and
 |---|---|
 | Split host overlays | ✅ [#2280](https://github.com/warewulf/warewulf/pull/2280) ([v4.8.0](Release-v4.8.0)) |
 | Import images from SIF | ✅ [#2285](https://github.com/warewulf/warewulf/pull/2285) ([v4.8.0](Release-v4.8.0)) |
-| Secure system overlays | 🔄 [#2289](https://github.com/warewulf/warewulf/pull/2289) ([v4.8.0](Release-v4.8.0)) |
+| Secure system overlays | ✅ [#2289](https://github.com/warewulf/warewulf/pull/2289) ([v4.8.0](Release-v4.8.0)) |
 | Better server and node security | ✅ [#2136](https://github.com/warewulf/warewulf/pull/2136) TPM; see [Security and secrets](Theme-Security-and-secrets) |
 | Fix single-stage boot | No issue yet |
 | cloud-init | [#617](https://github.com/warewulf/warewulf/issues/617) ([v4.8.0](Release-v4.8.0)) |
@@ -68,7 +68,7 @@ combined, was discussed as a v5.0 target on 18 February 2026 and again on
 ## Security hardening
 
 [#2329](https://github.com/warewulf/warewulf/issues/2329) Tracking: align Warewulf with NIST SP 800-223 and SP 800-234 tracks alignment with NIST SP 800-223 and SP 800-234. Its items:
-- [#2317](https://github.com/warewulf/warewulf/issues/2317) Add a SECURITY.md and enable private vulnerability reporting
+- ✅ [#2317](https://github.com/warewulf/warewulf/issues/2317) Add a SECURITY.md and enable private vulnerability reporting: done by [#2413](https://github.com/warewulf/warewulf/pull/2413), ships in [v4.8.0](Release-v4.8.0)
 - [#2318](https://github.com/warewulf/warewulf/issues/2318) Verify OCI image signatures and record the source digest on `wwctl image import`
 - [#2320](https://github.com/warewulf/warewulf/issues/2320) Audit trail for administrative changes (wwctl and REST API)
 - [#2322](https://github.com/warewulf/warewulf/issues/2322) Generate per-node SSH host keys (optionally signed by a cluster host CA)
@@ -77,7 +77,8 @@ combined, was discussed as a v5.0 target on 18 February 2026 and again on
 - [#2328](https://github.com/warewulf/warewulf/issues/2328) Document a Warewulf security hardening guide mapped to NIST SP 800-223 / SP 800-234
 - [#2169](https://github.com/warewulf/warewulf/issues/2169) Post-Quantum Cryptography (PQC) readiness assessment and checklist
 
-Some of these could ship in a v4.x feature release, notably [#2317](https://github.com/warewulf/warewulf/issues/2317) and [#2327](https://github.com/warewulf/warewulf/issues/2327).
+Some of these could ship in a v4.x feature release, notably [#2327](https://github.com/warewulf/warewulf/issues/2327). [#2317](https://github.com/warewulf/warewulf/issues/2317) already
+has, on `main` for v4.8.0.
 
 ## Code health
 
@@ -135,7 +136,6 @@ Some of these could ship in a v4.x feature release, notably [#2317](https://gith
 - [#1903](https://github.com/warewulf/warewulf/issues/1903) remove deprecated `--runtime` overlay option from wwctl commands
 - [#1904](https://github.com/warewulf/warewulf/issues/1904) remove deprecated `--cvs` argument from `wwctl node import`
 - [#2169](https://github.com/warewulf/warewulf/issues/2169) Post-Quantum Cryptography (PQC) readiness assessment and checklist
-- [#2317](https://github.com/warewulf/warewulf/issues/2317) Add a SECURITY.md and enable private vulnerability reporting
 - [#2325](https://github.com/warewulf/warewulf/issues/2325) Make shipped `warewulf.conf` defaults secure: `secure: true` and no `no_root_squash`
 - [#2327](https://github.com/warewulf/warewulf/issues/2327) Sandbox warewulfd with systemd hardening and set HTTP server timeouts
 - [#2329](https://github.com/warewulf/warewulf/issues/2329) Tracking: align Warewulf with NIST SP 800-223 and SP 800-234

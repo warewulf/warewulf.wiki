@@ -1,6 +1,6 @@
 # v4.9.0
 
-> [Milestone](https://github.com/warewulf/warewulf/milestone/34) · [Open issues](https://github.com/warewulf/warewulf/issues?q=is%3Aopen+is%3Aissue+milestone%3Av4.9.0) · [Open PRs](https://github.com/warewulf/warewulf/pulls?q=is%3Aopen+is%3Apr+milestone%3Av4.9.0) · Due: 2027-08-31 · Last reviewed: 2026-12-04
+> [Milestone](https://github.com/warewulf/warewulf/milestone/34) · [Open issues](https://github.com/warewulf/warewulf/issues?q=is%3Aopen+is%3Aissue+milestone%3Av4.9.0) · [Open PRs](https://github.com/warewulf/warewulf/pulls?q=is%3Aopen+is%3Apr+milestone%3Av4.9.0) · Due: 2027-08-31 · Last reviewed: 2026-12-19
 
 The feature release after v4.8.0, about six months later. It has two main
 threads:
@@ -31,7 +31,7 @@ v4.8.0.
 
 **Overlays and templates** (see [Overlays and templates](Theme-Overlays-and-templates))
 
-- [#2381](https://github.com/warewulf/warewulf/issues/2381) Expose server configuration to templates as .Config and deprecate copied fields
+- [#2381](https://github.com/warewulf/warewulf/issues/2381) Expose server configuration to templates as .Config and deprecate copied fields (🔄 PR [#2403](https://github.com/warewulf/warewulf/pull/2403))
 - [#2105](https://github.com/warewulf/warewulf/issues/2105) refactor templating so that everything uses the same functions
 - [#505](https://github.com/warewulf/warewulf/issues/505) Need a template function that includes another template and evaluates its content
 - [#1784](https://github.com/warewulf/warewulf/issues/1784) show shadowed overlays in wwctl overlay list
@@ -52,8 +52,8 @@ v4.8.0.
 **IPMI**
 
 - [#656](https://github.com/warewulf/warewulf/issues/656) Add ipmitool privilege level support
-- [#824](https://github.com/warewulf/warewulf/issues/824) Add lan channel and user slot options to ipmi configuration
 - [#962](https://github.com/warewulf/warewulf/issues/962) Add sol deactivate option to the wwctl node console command
+- Done early: [#824](https://github.com/warewulf/warewulf/issues/824) (IPMI LAN channel and user slot) was fixed on `main` by ✅ [#2401](https://github.com/warewulf/warewulf/pull/2401), and ships in [v4.8.0](Release-v4.8.0).
 
 **Images and boot**
 
@@ -75,7 +75,6 @@ v4.8.0.
 - [#505](https://github.com/warewulf/warewulf/issues/505) Need a template function that includes another template and evaluates its content
 - [#526](https://github.com/warewulf/warewulf/issues/526) create .wwbackup files for regular files
 - [#656](https://github.com/warewulf/warewulf/issues/656) Add ipmitool privilege level support
-- [#824](https://github.com/warewulf/warewulf/issues/824) Add lan channel and user slot options to ipmi configuration
 - [#962](https://github.com/warewulf/warewulf/issues/962) Add sol deactivate option to the wwctl node console command
 - [#1264](https://github.com/warewulf/warewulf/issues/1264) Duplicate Node Mac Detection
 - [#1282](https://github.com/warewulf/warewulf/issues/1282) Add an option to set bonding opts
@@ -95,7 +94,7 @@ v4.8.0.
 - [#2101](https://github.com/warewulf/warewulf/issues/2101) support adding items to lists, not just setting the list
 - [#2151](https://github.com/warewulf/warewulf/issues/2151) internal DHCP service
 - [#2209](https://github.com/warewulf/warewulf/issues/2209) Allow multiple node interfaces on the same network to share one network object
-- [#2381](https://github.com/warewulf/warewulf/issues/2381) Expose server configuration to templates as .Config and deprecate copied fields
+- [#2381](https://github.com/warewulf/warewulf/issues/2381) Expose server configuration to templates as .Config and deprecate copied fields (🔄 PR [#2403](https://github.com/warewulf/warewulf/pull/2403))
 - [#2388](https://github.com/warewulf/warewulf/issues/2388) internal TFTP service
 
 **Tasks**

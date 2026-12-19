@@ -1,6 +1,6 @@
 # Theme: wwctl and node data
 
-> Last reviewed: 2026-12-04 · [Open node issues](https://github.com/warewulf/warewulf/issues?q=is%3Aopen+label%3Anode)
+> Last reviewed: 2026-12-19 · [Open node issues](https://github.com/warewulf/warewulf/issues?q=is%3Aopen+label%3Anode)
 
 ## Goal
 
@@ -20,7 +20,7 @@ becoming unmanageable.
 
 - [#2021](https://github.com/warewulf/warewulf/issues/2021) ERROR: failed to reload warewulfd: fork/exec /usr/sbin/service: no such file or directory
 - [#2274](https://github.com/warewulf/warewulf/issues/2274) wwctl upgrade config removes fields from warewulf.conf
-- [#1786](https://github.com/warewulf/warewulf/issues/1786) wwctl node list shows &lt;nil&gt; rather than -- for empty ip address
+- [#1786](https://github.com/warewulf/warewulf/issues/1786) wwctl node list shows &lt;nil&gt; rather than -- for empty ip address: fixed on `main` by ✅ [#2398](https://github.com/warewulf/warewulf/pull/2398), to backport
 
 **[v4.8.0](Release-v4.8.0)**
 
@@ -33,7 +33,7 @@ becoming unmanageable.
 - 🔄 [#2245](https://github.com/warewulf/warewulf/pull/2245) Use StringArray for KernelArgs: closes [#2242](https://github.com/warewulf/warewulf/issues/2242), and so [#1147](https://github.com/warewulf/warewulf/issues/1147).
 - 🔄 [#2215](https://github.com/warewulf/warewulf/pull/2215) replace yaml.v3 with goccy yaml: closes [#2179](https://github.com/warewulf/warewulf/issues/2179).
 - 🔄 [#2113](https://github.com/warewulf/warewulf/pull/2113) added formated output for node list
-- [#2386](https://github.com/warewulf/warewulf/issues/2386) Validate numeric node fields (--partsize, etc.) when they are set
+- [#2386](https://github.com/warewulf/warewulf/issues/2386) Validate numeric node fields (--partsize, etc.) when they are set, with 🔄 [#2409](https://github.com/warewulf/warewulf/pull/2409)
 - [#1755](https://github.com/warewulf/warewulf/issues/1755) check that profiles, overlays, and images exist before setting them
 - [#2334](https://github.com/warewulf/warewulf/issues/2334) Support viewing effective profiles configured for a node
 - [#737](https://github.com/warewulf/warewulf/issues/737) node list, etc --all argument is unintuitive
@@ -47,7 +47,7 @@ becoming unmanageable.
 
 **[v4.8.1](Release-v4.8.1)**
 
-- [#1337](https://github.com/warewulf/warewulf/issues/1337) wwctl &lt;node\|profile&gt; set should not allow a container that does not exist
+- [#1337](https://github.com/warewulf/warewulf/issues/1337) wwctl &lt;node\|profile&gt; set should not allow a container that does not exist: fixed on `main` by ✅ [#2402](https://github.com/warewulf/warewulf/pull/2402), ships in v4.8.0
 - [#1885](https://github.com/warewulf/warewulf/issues/1885) Normalize `Hwaddr` field to lowercase to avoid case-sensitive udev issues
 - [#1646](https://github.com/warewulf/warewulf/issues/1646) add more verbose logging to wwctl upgrade
 - [#2038](https://github.com/warewulf/warewulf/issues/2038) WARN logs during wwctl upgrade should go to stderr

@@ -1,6 +1,6 @@
 # Theme: Distribution and platform support
 
-> Last reviewed: 2026-12-04 · [Open build issues](https://github.com/warewulf/warewulf/issues?q=is%3Aopen+label%3Abuild)
+> Last reviewed: 2026-12-19 · [Open build issues](https://github.com/warewulf/warewulf/issues?q=is%3Aopen+label%3Abuild)
 
 ## Goal
 
@@ -54,7 +54,8 @@ track the same distributions.
 - **Will Debian and Ubuntu packages be published by the project,** and from
   which release?
 - **Are aarch64 release builds ([#1100](https://github.com/warewulf/warewulf/issues/1100)) needed before v4.9.0?** Many sites now
-  run mixed-architecture clusters (see [#2309](https://github.com/warewulf/warewulf/issues/2309)).
+  run mixed-architecture clusters; `wwctl check` now reports wwclient/kernel
+  architecture mismatches ([#2309](https://github.com/warewulf/warewulf/issues/2309), ✅ [#2344](https://github.com/warewulf/warewulf/pull/2344)).
 
 ## Related themes
 

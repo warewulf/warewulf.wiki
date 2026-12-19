@@ -1,6 +1,6 @@
 # Theme: Network model
 
-> Last reviewed: 2026-12-04 · [Open network issues](https://github.com/warewulf/warewulf/issues?q=is%3Aopen+label%3Anetwork)
+> Last reviewed: 2026-12-19 · [Open network issues](https://github.com/warewulf/warewulf/issues?q=is%3Aopen+label%3Anetwork)
 
 ## Goal
 
@@ -18,9 +18,9 @@ separate request, [#924](https://github.com/warewulf/warewulf/issues/924).
 **[v4.7.4](Release-v4.7.4): template fixes**
 
 - [#1281](https://github.com/warewulf/warewulf/issues/1281) Bonding interfaces setting incorrectly a netmask for slaves (affecting network scripts and network interfaces templates)
-- [#2049](https://github.com/warewulf/warewulf/issues/2049) Udev adds bond rule if it has a MAC address defined that conflicts with slaves
+- [#2049](https://github.com/warewulf/warewulf/issues/2049) Udev adds bond rule if it has a MAC address defined that conflicts with slaves: moved to [v4.7.3](Release-v4.7.3) and fixed by ✅ [#2431](https://github.com/warewulf/warewulf/pull/2431)
 - [#2251](https://github.com/warewulf/warewulf/issues/2251) NetworkManager overlay renders an invalid keyfile when ipaddr6 is set without prefixlen6
-- [#2254](https://github.com/warewulf/warewulf/issues/2254) NetworkManager overlay never emits dns=/dns-search= under [ipv6], DNS1/DNSSEARCH tags silently dropped for IPv6-only netdevs
+- [#2254](https://github.com/warewulf/warewulf/issues/2254) NetworkManager overlay never emits dns=/dns-search= under [ipv6], DNS1/DNSSEARCH tags silently dropped for IPv6-only netdevs, with 🔄 [#2390](https://github.com/warewulf/warewulf/pull/2390)
 
 **[v4.8.0](Release-v4.8.0): IPv6 and CIDR**
 
@@ -33,7 +33,7 @@ separate request, [#924](https://github.com/warewulf/warewulf/issues/924).
 - [#478](https://github.com/warewulf/warewulf/issues/478) support CIDR syntax as an alternative to netmask: an OpenHPC priority.
 - [#2243](https://github.com/warewulf/warewulf/issues/2243) Add NetworkCIDR(6) as a field in NetDev overlay templates, with 🔄 [#2246](https://github.com/warewulf/warewulf/pull/2246) added CIDR template functions
 - [#451](https://github.com/warewulf/warewulf/issues/451) add first-class "network" concept: no owner yet.
-- [#1871](https://github.com/warewulf/warewulf/issues/1871) NetworkManager overlay should create files named .nmconnection
+- [#1871](https://github.com/warewulf/warewulf/issues/1871) NetworkManager overlay should create files named .nmconnection, with 🔄 [#2414](https://github.com/warewulf/warewulf/pull/2414)
 - [#1859](https://github.com/warewulf/warewulf/issues/1859) NetworkManger-wait-online.service does not wait until the node is fully online.
 - [#2158](https://github.com/warewulf/warewulf/issues/2158) Infiniband non-deterministic MAC address handling - 2 (systemd.netname)
 

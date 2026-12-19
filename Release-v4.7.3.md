@@ -1,41 +1,69 @@
 # v4.7.3
 
-> [Milestone](https://github.com/warewulf/warewulf/milestone/30) · [Open issues](https://github.com/warewulf/warewulf/issues?q=is%3Aopen+is%3Aissue+milestone%3Av4.7.3) · [Open PRs](https://github.com/warewulf/warewulf/pulls?q=is%3Aopen+is%3Apr+milestone%3Av4.7.3) · Due: 2026-12-16 · Last reviewed: 2026-12-04
+> [Milestone](https://github.com/warewulf/warewulf/milestone/30) · [Open issues](https://github.com/warewulf/warewulf/issues?q=is%3Aopen+is%3Aissue+milestone%3Av4.7.3) · [Open PRs](https://github.com/warewulf/warewulf/pulls?q=is%3Aopen+is%3Apr+milestone%3Av4.7.3) · Due: 2026-12-16 · Last reviewed: 2026-12-19
 
 A bug-fix release on the v4.7.x line. Its main purpose is to fix a regression
 that v4.7.1 introduced in provisioned file systems ([#2333](https://github.com/warewulf/warewulf/issues/2333)), along with a few
-fixes for boot and for templates producing broken output.
+fixes for boot and for templates producing broken output. It has since grown
+into a broader patch release, with fixes for boot, overlays, `wwclient` and the
+documentation.
 
 ## Status
 
-- **At the TSC meeting on 2 December 2026,** v4.7.3 was "3/10 issues done",
-  and the TSC recommended a delay.
-- **Fixes already merged on `main` still need backporting** to the `v4.7.x`
-  branch before release:
-  - [#1962](https://github.com/warewulf/warewulf/issues/1962) syncuser doesn't distinguish users from groups
-  - [#2228](https://github.com/warewulf/warewulf/issues/2228) interface=* in ww4-listen.conf.ww binds all interfaces and may conflict with other DNS services
-  - [#2326](https://github.com/warewulf/warewulf/issues/2326) firewalld `warewulf` service does not open the TLS port (9874)
-  - [#2357](https://github.com/warewulf/warewulf/issues/2357) initramfs kernel version parsing/matching breaks on version-like suffix
-  - [#1336](https://github.com/warewulf/warewulf/issues/1336) dnsmasq template does not support BIOS / legacy boot
+- **Past due.** The milestone was due 2026-12-16, and v4.7.3 is not yet
+  released. 36 of its 39 issues and PRs are closed.
+- **Waiting on:**
+  - 🔄 [#2435](https://github.com/warewulf/warewulf/pull/2435) Backport more v4.7.3 fixes: the second batch of backports to
+    `v4.7.x`, covering the fixes merged on `main` listed below.
+  - 🔄 [#2421](https://github.com/warewulf/warewulf/pull/2421) Write nodes.conf atomically.
+  - [#2438](https://github.com/warewulf/warewulf/issues/2438) Behavior-change audit for v4.7.3: decide whether any of the
+    changes below need adjusting before release.
+- **Already on `v4.7.x`:**
+  - ✅ [#2391](https://github.com/warewulf/warewulf/pull/2391) Backport v4.7.3 fixes: the first batch, with [#2370](https://github.com/warewulf/warewulf/pull/2370) ([#1962](https://github.com/warewulf/warewulf/issues/1962)),
+    [#2359](https://github.com/warewulf/warewulf/pull/2359) ([#2228](https://github.com/warewulf/warewulf/issues/2228)), [#2342](https://github.com/warewulf/warewulf/pull/2342) ([#2326](https://github.com/warewulf/warewulf/issues/2326)), [#2371](https://github.com/warewulf/warewulf/pull/2371) ([#2357](https://github.com/warewulf/warewulf/issues/2357)) and
+    [#2365](https://github.com/warewulf/warewulf/pull/2365) ([#1336](https://github.com/warewulf/warewulf/issues/1336)).
+  - ✅ [#2406](https://github.com/warewulf/warewulf/pull/2406) v4.7.x: boot aarch64 nodes through shim and GRUB ([#2306](https://github.com/warewulf/warewulf/issues/2306)).
 - **When backporting, edit `CHANGELOG.md` on `v4.7.x` directly.**
   Cherry-picking from `main` also pulls in `main`'s Unreleased section.
 
-## Issues
+## Merged on `main` for this release
 
-**Bugs**
+These are on `main`, and reach `v4.7.x` with [#2435](https://github.com/warewulf/warewulf/pull/2435).
 
-- [#1530](https://github.com/warewulf/warewulf/issues/1530) remove &lt;nil&gt; values from templates
-- [#1978](https://github.com/warewulf/warewulf/issues/1978) missing ssh key types breaks sshd on some hosts
-- [#2022](https://github.com/warewulf/warewulf/issues/2022) partsize doesn't check valid value
-- [#2089](https://github.com/warewulf/warewulf/issues/2089) cause dracut boot to fail if ignition fails (🔄 PR [#2337](https://github.com/warewulf/warewulf/pull/2337))
-- [#2099](https://github.com/warewulf/warewulf/issues/2099) default root:wwinit=initramfs breaks compatibility with earlier warewulf-dracut packages
-- [#2306](https://github.com/warewulf/warewulf/issues/2306) GRUB bootloader support broken on aarch64 (🔄 PR [#2372](https://github.com/warewulf/warewulf/pull/2372))
-- [#2308](https://github.com/warewulf/warewulf/issues/2308) wwctl image import fails with "lclearxattrs: remove xattr: invalid argument" when wwchrootdir is on certain NFSv4 servers
-- [#2333](https://github.com/warewulf/warewulf/issues/2333) can't format block devices for file systems provisioned by Warewulf
+**Boot**
 
-**Pull requests without a linked issue in this milestone**
+- ✅ [#2337](https://github.com/warewulf/warewulf/pull/2337) dracut boot should fail if ignition fails ([#2089](https://github.com/warewulf/warewulf/issues/2089))
+- ✅ [#2372](https://github.com/warewulf/warewulf/pull/2372) Install GRUB under the filename shim expects on aarch64 ([#2306](https://github.com/warewulf/warewulf/issues/2306)):
+  on `v4.7.x` already, through [#2406](https://github.com/warewulf/warewulf/pull/2406)
+- ✅ [#2408](https://github.com/warewulf/warewulf/pull/2408) Restore the legacy dracut root argument for initramfs ([#2099](https://github.com/warewulf/warewulf/issues/2099))
+- ✅ [#2429](https://github.com/warewulf/warewulf/pull/2429) Unmount wwinit's extra file systems before switch_root ([#2333](https://github.com/warewulf/warewulf/issues/2333))
 
-- 🔄 [#2336](https://github.com/warewulf/warewulf/pull/2336) Tools.mk: fetch the golangci-lint installer from the pinned tag and verify it
+**Overlays and provisioning**
+
+- ✅ [#2394](https://github.com/warewulf/warewulf/pull/2394) fix(ignition): report partition parse errors and read StartMiB ([#2022](https://github.com/warewulf/warewulf/issues/2022))
+- ✅ [#2407](https://github.com/warewulf/warewulf/pull/2407) Render unset IPMI addresses as empty strings in wwinit: the IPMI
+  part of [#1530](https://github.com/warewulf/warewulf/issues/1530), which stays open on [v4.7.4](Release-v4.7.4)
+- ✅ [#2430](https://github.com/warewulf/warewulf/pull/2430) Skip missing SSH host keys in the ssh.host_keys overlay ([#1978](https://github.com/warewulf/warewulf/issues/1978))
+- ✅ [#2431](https://github.com/warewulf/warewulf/pull/2431) Skip bond devices in the udev and systemd netname overlays ([#2049](https://github.com/warewulf/warewulf/issues/2049))
+- ✅ [#2415](https://github.com/warewulf/warewulf/pull/2415) Replace overlay and image files atomically when building them
+
+**`wwclient`, `wwctl` and the server**
+
+- ✅ [#2416](https://github.com/warewulf/warewulf/pull/2416) Confine /files/ to the files directory, including through symlinks
+- ✅ [#2420](https://github.com/warewulf/warewulf/pull/2420) Keep setuid and setgid bits when wwclient copies files into place
+- ✅ [#2411](https://github.com/warewulf/warewulf/pull/2411) Preserve underlying errors across Warewulf: only its `wwctl overlay
+  edit` fix is part of v4.7.3
+
+**Documentation**
+
+- ✅ [#2417](https://github.com/warewulf/warewulf/pull/2417) Document what TLS protects in provisioning
+- ✅ [#2418](https://github.com/warewulf/warewulf/pull/2418) Document wwclient's test mode and its limits
+
+## Open issues and PRs
+
+- [#2438](https://github.com/warewulf/warewulf/issues/2438) Behavior-change audit for v4.7.3
+- 🔄 [#2421](https://github.com/warewulf/warewulf/pull/2421) Write nodes.conf atomically
+- 🔄 [#2435](https://github.com/warewulf/warewulf/pull/2435) Backport more v4.7.3 fixes
 
 ## Decisions
 
@@ -44,14 +72,19 @@ fixes for boot and for templates producing broken output.
   its input, which is a behaviour change.
 - [#2022](https://github.com/warewulf/warewulf/issues/2022) is limited here to making the parse error visible and fixing
   `StartMiB`. Validating values when they are set is [#2386](https://github.com/warewulf/warewulf/issues/2386), in v4.8.0.
+- [#2394](https://github.com/warewulf/warewulf/pull/2394) ([#2022](https://github.com/warewulf/warewulf/issues/2022)), [#2359](https://github.com/warewulf/warewulf/pull/2359) ([#2228](https://github.com/warewulf/warewulf/issues/2228)) and [#2049](https://github.com/warewulf/warewulf/issues/2049) ([#2431](https://github.com/warewulf/warewulf/pull/2431)) were
+  brought into v4.7.3. [#2049](https://github.com/warewulf/warewulf/issues/2049) came from [v4.7.4](Release-v4.7.4).
+- [#1530](https://github.com/warewulf/warewulf/issues/1530) and [#2308](https://github.com/warewulf/warewulf/issues/2308) moved to [v4.7.4](Release-v4.7.4).
+- From [#2411](https://github.com/warewulf/warewulf/pull/2411), only the `wwctl overlay edit` fix is backported. The change to
+  error wrapping across Warewulf ([#2314](https://github.com/warewulf/warewulf/issues/2314)) ships in
+  [v4.8.0](Release-v4.8.0).
 
 ## Open questions
 
-- [#2089](https://github.com/warewulf/warewulf/issues/2089): PR [#2337](https://github.com/warewulf/warewulf/pull/2337) makes *every* wwinit.d script failure fatal, not only
-  ignition. Should that be scoped down before a patch release, or called out in
-  the CHANGELOG?
-- Should v4.7.3 keep its 2026-12-16 date for whatever is merged by then, with
-  the rest moving to [v4.7.4](Release-v4.7.4)?
+- [#2438](https://github.com/warewulf/warewulf/issues/2438): [#2337](https://github.com/warewulf/warewulf/pull/2337) makes *every* wwinit.d script failure stop the boot, not
+  only ignition, and [#2394](https://github.com/warewulf/warewulf/pull/2394) now honours `start_mib` in disk layouts. Do
+  either need changes before a patch release, or only release notes?
+- When does v4.7.3 ship, now that it is past its due date?
 
 ## Related themes
 

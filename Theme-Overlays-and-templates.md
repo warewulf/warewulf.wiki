@@ -1,6 +1,6 @@
 # Theme: Overlays and templates
 
-> Last reviewed: 2026-12-04 · [Open overlay issues](https://github.com/warewulf/warewulf/issues?q=is%3Aopen+label%3Aoverlay)
+> Last reviewed: 2026-12-19 · [Open overlay issues](https://github.com/warewulf/warewulf/issues?q=is%3Aopen+label%3Aoverlay)
 
 ## Goal
 
@@ -16,9 +16,9 @@ request.
 
 **[v4.7.4](Release-v4.7.4): safe file handling**
 
-- [#2385](https://github.com/warewulf/warewulf/issues/2385) Node overlay build writes through a symlink left by an earlier overlay
+- [#2385](https://github.com/warewulf/warewulf/issues/2385) Node overlay build writes through a symlink left by an earlier overlay, with 🔄 [#2393](https://github.com/warewulf/warewulf/pull/2393)
 - [#2116](https://github.com/warewulf/warewulf/issues/2116) can't create overlay if target is softlink
-- [#1416](https://github.com/warewulf/warewulf/issues/1416) `wwctl overlay edit` command creates new files with 0600 permissions instead of defaults
+- [#1416](https://github.com/warewulf/warewulf/issues/1416) `wwctl overlay edit` command creates new files with 0600 permissions instead of defaults: fixed on `main` by ✅ [#2410](https://github.com/warewulf/warewulf/pull/2410), to backport
 - [#567](https://github.com/warewulf/warewulf/issues/567) missing newline appending to authorized_keys
 
 **[v4.8.0](Release-v4.8.0): structure and management**

@@ -1,6 +1,6 @@
 # Theme: Native network services
 
-> Last reviewed: 2026-12-04 · [Open network issues](https://github.com/warewulf/warewulf/issues?q=is%3Aopen+label%3Anetwork)
+> Last reviewed: 2026-12-19 · [Open network issues](https://github.com/warewulf/warewulf/issues?q=is%3Aopen+label%3Anetwork)
 
 ## Goal
 
@@ -35,12 +35,12 @@ This removes:
 
 dhcpd and dnsmasq remain the supported options, and their templates keep
 getting fixes:
-- [#2114](https://github.com/warewulf/warewulf/issues/2114) dhcpd: multiple networks template compilation error
+- [#2114](https://github.com/warewulf/warewulf/issues/2114) dhcpd: multiple networks template compilation error: fixed on `main` by ✅ [#2387](https://github.com/warewulf/warewulf/pull/2387), to backport for v4.7.4
 - [#1991](https://github.com/warewulf/warewulf/issues/1991) Permissions on warewulf tftp folder blocking pxe booting
 - ✅ [#2365](https://github.com/warewulf/warewulf/pull/2365) dnsmasq: support legacy BIOS PXE boot
 - ✅ [#2227](https://github.com/warewulf/warewulf/pull/2227) Fix dnsmasq configuration for IPv6-only servers
 - ✅ [#2359](https://github.com/warewulf/warewulf/pull/2359) fix(dnsmasq): name the IPv6 interface instead of interface=*
-- [#2229](https://github.com/warewulf/warewulf/issues/2229) dnsmasq: make IPv6 Router Advertisements (enable-ra) optional for servers on a network with an upstream RA source, with 🔄 [#2345](https://github.com/warewulf/warewulf/pull/2345) dnsmasq: add dhcp:router advertisements setting
+- [#2229](https://github.com/warewulf/warewulf/issues/2229) dnsmasq: make IPv6 Router Advertisements (enable-ra) optional for servers on a network with an upstream RA source, with ✅ [#2345](https://github.com/warewulf/warewulf/pull/2345) dnsmasq: add dhcp:ra setting
 
 **[v4.8.2](Release-v4.8.2)**
 
