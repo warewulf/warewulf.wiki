@@ -11,7 +11,7 @@ documentation.
 ## Status
 
 - **Past due.** The milestone was due 2026-12-16, and v4.7.3 is not yet
-  released. 36 of its 39 issues and PRs are closed.
+  released. 34 of its 38 issues and PRs are closed.
 - **Waiting on:**
   - 🔄 [#2435](https://github.com/warewulf/warewulf/pull/2435) Backport more v4.7.3 fixes: the second batch of backports to
     `v4.7.x`, covering the fixes merged on `main` listed below.
@@ -32,7 +32,6 @@ These are on `main`, and reach `v4.7.x` with [#2435](https://github.com/warewulf
 
 **Boot**
 
-- ✅ [#2337](https://github.com/warewulf/warewulf/pull/2337) dracut boot should fail if ignition fails ([#2089](https://github.com/warewulf/warewulf/issues/2089))
 - ✅ [#2372](https://github.com/warewulf/warewulf/pull/2372) Install GRUB under the filename shim expects on aarch64 ([#2306](https://github.com/warewulf/warewulf/issues/2306)):
   on `v4.7.x` already, through [#2406](https://github.com/warewulf/warewulf/pull/2406)
 - ✅ [#2408](https://github.com/warewulf/warewulf/pull/2408) Restore the legacy dracut root argument for initramfs ([#2099](https://github.com/warewulf/warewulf/issues/2099))
@@ -64,6 +63,7 @@ These are on `main`, and reach `v4.7.x` with [#2435](https://github.com/warewulf
 - [#2438](https://github.com/warewulf/warewulf/issues/2438) Behavior-change audit for v4.7.3
 - 🔄 [#2421](https://github.com/warewulf/warewulf/pull/2421) Write nodes.conf atomically
 - 🔄 [#2435](https://github.com/warewulf/warewulf/pull/2435) Backport more v4.7.3 fixes
+- 🔄 [#2440](https://github.com/warewulf/warewulf/pull/2440) Move #2337 to the Unreleased changelog
 
 ## Decisions
 
@@ -75,15 +75,16 @@ These are on `main`, and reach `v4.7.x` with [#2435](https://github.com/warewulf
 - [#2394](https://github.com/warewulf/warewulf/pull/2394) ([#2022](https://github.com/warewulf/warewulf/issues/2022)), [#2359](https://github.com/warewulf/warewulf/pull/2359) ([#2228](https://github.com/warewulf/warewulf/issues/2228)) and [#2049](https://github.com/warewulf/warewulf/issues/2049) ([#2431](https://github.com/warewulf/warewulf/pull/2431)) were
   brought into v4.7.3. [#2049](https://github.com/warewulf/warewulf/issues/2049) came from [v4.7.4](Release-v4.7.4).
 - [#1530](https://github.com/warewulf/warewulf/issues/1530) and [#2308](https://github.com/warewulf/warewulf/issues/2308) moved to [v4.7.4](Release-v4.7.4).
+- [#2337](https://github.com/warewulf/warewulf/pull/2337) ([#2089](https://github.com/warewulf/warewulf/issues/2089)) moved to [v4.8.0](Release-v4.8.0): stopping boot when a
+  `wwinit.d` script fails is a behaviour change, not a patch fix ([#2438](https://github.com/warewulf/warewulf/issues/2438)).
 - From [#2411](https://github.com/warewulf/warewulf/pull/2411), only the `wwctl overlay edit` fix is backported. The change to
   error wrapping across Warewulf ([#2314](https://github.com/warewulf/warewulf/issues/2314)) ships in
   [v4.8.0](Release-v4.8.0).
 
 ## Open questions
 
-- [#2438](https://github.com/warewulf/warewulf/issues/2438): [#2337](https://github.com/warewulf/warewulf/pull/2337) makes *every* wwinit.d script failure stop the boot, not
-  only ignition, and [#2394](https://github.com/warewulf/warewulf/pull/2394) now honours `start_mib` in disk layouts. Do
-  either need changes before a patch release, or only release notes?
+- [#2438](https://github.com/warewulf/warewulf/issues/2438): [#2394](https://github.com/warewulf/warewulf/pull/2394) now honours `start_mib` in disk layouts. Does it need
+  changes before a patch release, or only release notes?
 - When does v4.7.3 ship, now that it is past its due date?
 
 ## Related themes

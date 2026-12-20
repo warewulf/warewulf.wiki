@@ -22,7 +22,6 @@ covered by provision-to-disk; see
 
 - [#2306](https://github.com/warewulf/warewulf/issues/2306) GRUB bootloader support broken on aarch64, with ✅ [#2372](https://github.com/warewulf/warewulf/pull/2372) Install GRUB under the filename shim expects on aarch64
 - [#2099](https://github.com/warewulf/warewulf/issues/2099) default root:wwinit=initramfs breaks compatibility with earlier warewulf-dracut packages, with ✅ [#2408](https://github.com/warewulf/warewulf/pull/2408) Restore the legacy dracut root argument for initramfs
-- [#2089](https://github.com/warewulf/warewulf/issues/2089) cause dracut boot to fail if ignition fails, with ✅ [#2337](https://github.com/warewulf/warewulf/pull/2337) dracut boot should fail if ignition fails
 - [#2333](https://github.com/warewulf/warewulf/issues/2333) can't format block devices for file systems provisioned by Warewulf, with ✅ [#2429](https://github.com/warewulf/warewulf/pull/2429) Unmount wwinit's extra file systems before switch_root
 
 **[v4.7.4](Release-v4.7.4)**
@@ -34,6 +33,7 @@ covered by provision-to-disk; see
 
 **[v4.8.0](Release-v4.8.0)**
 
+- [#2089](https://github.com/warewulf/warewulf/issues/2089) cause dracut boot to fail if ignition fails, with ✅ [#2337](https://github.com/warewulf/warewulf/pull/2337) dracut boot should fail if ignition fails, deferred from v4.7.3
 - **UEFI HTTP boot over IPv6 and on aarch64, chain-loading iPXE** ([#2310](https://github.com/warewulf/warewulf/issues/2310)):
   - ✅ [#2348](https://github.com/warewulf/warewulf/pull/2348) feat(warewulfd): serve iPXE binaries over HTTP from /efiboot/
   - ✅ [#2349](https://github.com/warewulf/warewulf/pull/2349) feat(overlay): add warewulf:http boot to choose the UEFI HTTP boot target
@@ -67,10 +67,10 @@ covered by provision-to-disk; see
 
 - **What is broken in single-stage boot?** Someone needs to file the issue so
   it can be scheduled.
-- **wwinit.d failures:** [#2337](https://github.com/warewulf/warewulf/pull/2337), merged for v4.7.3, makes every failed
-  wwinit.d script stop the boot, not only ignition. Whether that needs
-  adjusting before release is part of [#2438](https://github.com/warewulf/warewulf/issues/2438). [#2236](https://github.com/warewulf/warewulf/pull/2236), the broader
-  rework, is still open on v4.8.0.
+- **wwinit.d failures:** [#2337](https://github.com/warewulf/warewulf/pull/2337) makes every failed wwinit.d script stop
+  the boot, not only ignition. It was deferred from v4.7.3 ([#2438](https://github.com/warewulf/warewulf/issues/2438)) and ships
+  in v4.8.0. Whether to narrow it to ignition, and how it relates to
+  [#2236](https://github.com/warewulf/warewulf/pull/2236), the broader rework still open on v4.8.0, is for v4.8.0.
 
 ## Related themes
 

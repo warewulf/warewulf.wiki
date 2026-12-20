@@ -65,6 +65,7 @@ milestones: [#824](https://github.com/warewulf/warewulf/issues/824) (v4.9.0), [#
 - ✅ [#2365](https://github.com/warewulf/warewulf/pull/2365) dnsmasq: support legacy BIOS PXE boot
 - ✅ [#2345](https://github.com/warewulf/warewulf/pull/2345) dnsmasq: add dhcp:ra setting ([#2229](https://github.com/warewulf/warewulf/issues/2229))
 - ✅ [#2348](https://github.com/warewulf/warewulf/pull/2348) feat(warewulfd): serve iPXE binaries over HTTP from /efiboot/ (part of [#2310](https://github.com/warewulf/warewulf/issues/2310))
+- ✅ [#2337](https://github.com/warewulf/warewulf/pull/2337) dracut boot should fail if ignition fails ([#2089](https://github.com/warewulf/warewulf/issues/2089)): deferred from v4.7.3
 - ✅ [#2349](https://github.com/warewulf/warewulf/pull/2349) feat(overlay): add warewulf:http boot to choose the UEFI HTTP boot target (part of [#2310](https://github.com/warewulf/warewulf/issues/2310))
 
 **Build and platform**
@@ -90,8 +91,8 @@ These pull requests are open on this milestone, grouped by what they deliver.
   - ✅ [#2348](https://github.com/warewulf/warewulf/pull/2348) feat(warewulfd): serve iPXE binaries over HTTP from /efiboot/
   - ✅ [#2349](https://github.com/warewulf/warewulf/pull/2349) feat(overlay): add warewulf:http boot to choose the UEFI HTTP boot target
   - 🔄 [#2350](https://github.com/warewulf/warewulf/pull/2350) feat(dnsmasq): UEFI HTTP boot over IPv6 with http boot: ipxe
-- 🔄 [#2236](https://github.com/warewulf/warewulf/pull/2236) Propagate wwinit.d script failures instead of discarding them: the general fix. The narrower ignition-only fix, [#2337](https://github.com/warewulf/warewulf/pull/2337), is on
-  [v4.7.3](Release-v4.7.3).
+- 🔄 [#2236](https://github.com/warewulf/warewulf/pull/2236) Propagate wwinit.d script failures instead of discarding them: the general fix. [#2337](https://github.com/warewulf/warewulf/pull/2337) is merged on `main` for
+  v4.8.0, and already makes every wwinit.d failure stop the boot.
 - 🔄 [#2374](https://github.com/warewulf/warewulf/pull/2374) Wait for the initial runtime overlay before notifying systemd
 
 **Overlays and templates** (see [Overlays and templates](Theme-Overlays-and-templates))
