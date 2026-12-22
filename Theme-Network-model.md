@@ -1,6 +1,6 @@
 # Theme: Network model
 
-> Last reviewed: 2026-12-19 · [Open network issues](https://github.com/warewulf/warewulf/issues?q=is%3Aopen+label%3Anetwork)
+> Last reviewed: 2026-12-21 · [Open network issues](https://github.com/warewulf/warewulf/issues?q=is%3Aopen+label%3Anetwork)
 
 ## Goal
 
@@ -32,17 +32,18 @@ separate request, [#924](https://github.com/warewulf/warewulf/issues/924).
   - ✅ [#2358](https://github.com/warewulf/warewulf/pull/2358) fix(ipxe): configure static IPv6 in the dracut_static entry
 - [#478](https://github.com/warewulf/warewulf/issues/478) support CIDR syntax as an alternative to netmask: an OpenHPC priority.
 - [#2243](https://github.com/warewulf/warewulf/issues/2243) Add NetworkCIDR(6) as a field in NetDev overlay templates, with 🔄 [#2246](https://github.com/warewulf/warewulf/pull/2246) added CIDR template functions
-- [#451](https://github.com/warewulf/warewulf/issues/451) add first-class "network" concept: no owner yet.
 - [#1871](https://github.com/warewulf/warewulf/issues/1871) NetworkManager overlay should create files named .nmconnection, with 🔄 [#2414](https://github.com/warewulf/warewulf/pull/2414)
 - [#1859](https://github.com/warewulf/warewulf/issues/1859) NetworkManger-wait-online.service does not wait until the node is fully online.
 - [#2158](https://github.com/warewulf/warewulf/issues/2158) Infiniband non-deterministic MAC address handling - 2 (systemd.netname)
 
 **[v4.9.0](Release-v4.9.0): shared network objects**
 
+- [#451](https://github.com/warewulf/warewulf/issues/451) add first-class "network" concept: moved from v4.8.0 on 2026-12-21. No owner yet.
 - [#2209](https://github.com/warewulf/warewulf/issues/2209) Allow multiple node interfaces on the same network to share one network object
 - [#1760](https://github.com/warewulf/warewulf/issues/1760) add official support for a adding netdevs from a profile to dhcp config
 - [#1282](https://github.com/warewulf/warewulf/issues/1282) Add an option to set bonding opts
 - [#1264](https://github.com/warewulf/warewulf/issues/1264) Duplicate Node Mac Detection
+- [#924](https://github.com/warewulf/warewulf/issues/924) add nodes to Warewulf by enumerating a switch: moved from v4.8.0
 
 **[v5.0](Release-v5.0)**
 
@@ -58,9 +59,10 @@ separate request, [#924](https://github.com/warewulf/warewulf/issues/924).
 
 ## Open questions
 
-- **[#451](https://github.com/warewulf/warewulf/issues/451) needs an owner,** and v4.9.0 work depends on it. Does it stay on
-  v4.8.0, or become the first item in v4.9.0?
-- **Should CIDR support ([#478](https://github.com/warewulf/warewulf/issues/478)) arrive before or with [#451](https://github.com/warewulf/warewulf/issues/451)?**
+- **[#451](https://github.com/warewulf/warewulf/issues/451) needs an owner.** It is now on v4.9.0, and the other v4.9.0
+  network work depends on it.
+- **CIDR support ([#478](https://github.com/warewulf/warewulf/issues/478)) stays on v4.8.0, ahead of [#451](https://github.com/warewulf/warewulf/issues/451).** Can it be built
+  without the network object?
 
 ## Related themes
 

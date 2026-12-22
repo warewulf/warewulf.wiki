@@ -1,6 +1,6 @@
 # Theme: Overlays and templates
 
-> Last reviewed: 2026-12-19 · [Open overlay issues](https://github.com/warewulf/warewulf/issues?q=is%3Aopen+label%3Aoverlay)
+> Last reviewed: 2026-12-21 · [Open overlay issues](https://github.com/warewulf/warewulf/issues?q=is%3Aopen+label%3Aoverlay)
 
 ## Goal
 
@@ -20,6 +20,9 @@ request.
 - [#2116](https://github.com/warewulf/warewulf/issues/2116) can't create overlay if target is softlink
 - [#1416](https://github.com/warewulf/warewulf/issues/1416) `wwctl overlay edit` command creates new files with 0600 permissions instead of defaults: fixed on `main` by ✅ [#2410](https://github.com/warewulf/warewulf/pull/2410), to backport
 - [#567](https://github.com/warewulf/warewulf/issues/567) missing newline appending to authorized_keys
+- [#1417](https://github.com/warewulf/warewulf/issues/1417) `wwctl overlay import` removes group and other write permissions, with 🔄 [#2433](https://github.com/warewulf/warewulf/pull/2433): moved from v4.8.1
+- [#2422](https://github.com/warewulf/warewulf/issues/2422) and [#2424](https://github.com/warewulf/warewulf/issues/2424): the mkfs/mkswap and Ignition overlays mishandle blank disks and
+  mount options, with 🔄 [#2425](https://github.com/warewulf/warewulf/pull/2425)
 
 **[v4.8.0](Release-v4.8.0): structure and management**
 
@@ -28,21 +31,18 @@ request.
   - ✅ [#2253](https://github.com/warewulf/warewulf/pull/2253) Improvement of warewulf overlay creation and management: a community priority.
   - ✅ [#2368](https://github.com/warewulf/warewulf/pull/2368) Render overlay templates using their literal filenames
   - ✅ [#2293](https://github.com/warewulf/warewulf/pull/2293) return structured response from /api/overlays/{name}/file?render={node}
+- [#1713](https://github.com/warewulf/warewulf/issues/1713) configurable host overlay: closed on 2026-12-21, done by ✅ [#2280](https://github.com/warewulf/warewulf/pull/2280).
 - 🔄 [#2132](https://github.com/warewulf/warewulf/pull/2132) New systemd.service overlay: a CIQ priority. It closes [#1134](https://github.com/warewulf/warewulf/issues/1134).
 - 🔄 [#2373](https://github.com/warewulf/warewulf/pull/2373) Fix/2312 shared template rendering: closes [#2312](https://github.com/warewulf/warewulf/issues/2312).
 - 🔄 [#2161](https://github.com/warewulf/warewulf/pull/2161) RenderResult and RenderPass template functions
-- [#617](https://github.com/warewulf/warewulf/issues/617) cloud-init overlay
-- [#2281](https://github.com/warewulf/warewulf/issues/2281) Optional manifest.yaml to define overlay file modes and ownership, with [#1079](https://github.com/warewulf/warewulf/issues/1079)
 - [#525](https://github.com/warewulf/warewulf/issues/525) overlays don't replace symlink at target
 - [#1662](https://github.com/warewulf/warewulf/issues/1662) wwctl upgrade should check for existing host, debug, wwinit, etc
 - [#1375](https://github.com/warewulf/warewulf/issues/1375) refactor fstab in overlays to use systemd mount targets
 - [#1225](https://github.com/warewulf/warewulf/issues/1225) show nodes using each overlay
-- [#1713](https://github.com/warewulf/warewulf/issues/1713) configurable host overlay: may already be done by [#2280](https://github.com/warewulf/warewulf/pull/2280).
 
 **[v4.8.1](Release-v4.8.1) and [v4.8.2](Release-v4.8.2): fixes that don't change behaviour**
 
 - [#1035](https://github.com/warewulf/warewulf/issues/1035) Importing files into overlay should not change the overlay if the import fails
-- [#1417](https://github.com/warewulf/warewulf/issues/1417) `wwctl overlay import` removes group and other write permissions
 - [#1600](https://github.com/warewulf/warewulf/issues/1600) building overlays during boot can cause boot failures
 
 **[v4.9.0](Release-v4.9.0): one template engine, better listing**
@@ -55,6 +55,8 @@ request.
 - [#1971](https://github.com/warewulf/warewulf/issues/1971) overlay add / remove from nodes, profiles
 - [#526](https://github.com/warewulf/warewulf/issues/526) create .wwbackup files for regular files
 - [#482](https://github.com/warewulf/warewulf/issues/482) wwctl overlay import --recursive
+- [#617](https://github.com/warewulf/warewulf/issues/617) cloud-init overlay: moved from v4.8.0
+- [#2281](https://github.com/warewulf/warewulf/issues/2281) Optional manifest.yaml to define overlay file modes and ownership, with [#1079](https://github.com/warewulf/warewulf/issues/1079): moved from v4.8.0
 
 **[v5.0](Release-v5.0)**
 

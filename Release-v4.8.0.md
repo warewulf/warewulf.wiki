@@ -1,13 +1,13 @@
 # v4.8.0
 
-> [Milestone](https://github.com/warewulf/warewulf/milestone/8) · [Open issues](https://github.com/warewulf/warewulf/issues?q=is%3Aopen+is%3Aissue+milestone%3Av4.8.0) · [Open PRs](https://github.com/warewulf/warewulf/pulls?q=is%3Aopen+is%3Apr+milestone%3Av4.8.0) · Due: 2027-02-26 · Last reviewed: 2026-12-19
+> [Milestone](https://github.com/warewulf/warewulf/milestone/8) · [Open issues](https://github.com/warewulf/warewulf/issues?q=is%3Aopen+is%3Aissue+milestone%3Av4.8.0) · [Open PRs](https://github.com/warewulf/warewulf/pulls?q=is%3Aopen+is%3Apr+milestone%3Av4.8.0) · Due: 2027-02-26 · Last reviewed: 2026-12-21
 
 The next feature release. v4.8.0 is about **security and structure**:
 - Nodes can prove their identity with a TPM.
 - System overlays can be protected in transit.
 - Secrets move into `nodes.conf`, where they can be encrypted.
 - The host overlay splits into per-service overlays.
-- Images can be imported directly from SIF.
+- Images can be imported directly from a local SIF file.
 - UEFI HTTP boot works over IPv6 and on aarch64.
 
 Once v4.8.0 ships, v4.7.x releases end. Patch-safe fixes continue in
@@ -17,7 +17,7 @@ Once v4.8.0 ships, v4.7.x releases end. Patch-safe fixes continue in
 
 Some of these smaller fixes were also backported to v4.7.x. Everything merged
 on `main` ships in v4.8.0, including fixes for issues that sit on later
-milestones: [#824](https://github.com/warewulf/warewulf/issues/824) (v4.9.0), [#1337](https://github.com/warewulf/warewulf/issues/1337) (v4.8.1) and [#2317](https://github.com/warewulf/warewulf/issues/2317) (v5.0).
+milestones: [#824](https://github.com/warewulf/warewulf/issues/824) (v4.9.0), [#1337](https://github.com/warewulf/warewulf/issues/1337) (v4.8.1), [#1920](https://github.com/warewulf/warewulf/issues/1920) (v4.7.4) and [#2317](https://github.com/warewulf/warewulf/issues/2317) (v5.0).
 
 **Security**
 
@@ -51,6 +51,7 @@ milestones: [#824](https://github.com/warewulf/warewulf/issues/824) (v4.9.0), [#
 - ✅ [#2398](https://github.com/warewulf/warewulf/pull/2398) Warewulf node list empty ip ([#1786](https://github.com/warewulf/warewulf/issues/1786))
 - ✅ [#2344](https://github.com/warewulf/warewulf/pull/2344) Report wwclient/kernel architecture mismatch in wwctl check ([#2309](https://github.com/warewulf/warewulf/issues/2309))
 - ✅ [#2411](https://github.com/warewulf/warewulf/pull/2411) Preserve underlying errors across Warewulf ([#2314](https://github.com/warewulf/warewulf/issues/2314))
+- ✅ [#2421](https://github.com/warewulf/warewulf/pull/2421) Write nodes.conf atomically: part of [#2324](https://github.com/warewulf/warewulf/issues/2324), and also in [v4.7.3](Release-v4.7.3)
 
 **IPv6 and boot**
 
@@ -75,6 +76,7 @@ milestones: [#824](https://github.com/warewulf/warewulf/issues/824) (v4.9.0), [#
 - ✅ Dependency updates: [#2335](https://github.com/warewulf/warewulf/pull/2335) (sif), [#2354](https://github.com/warewulf/warewulf/pull/2354) (golang.org/x/term), [#2356](https://github.com/warewulf/warewulf/pull/2356) (go.podman.io/storage)
 - ✅ [#2380](https://github.com/warewulf/warewulf/pull/2380) Update golang to 1.26.10 and LEAP to 16
 - ✅ [#2294](https://github.com/warewulf/warewulf/pull/2294) Add AGENTS.md, and the contributor docs it points to
+- ✅ [#2444](https://github.com/warewulf/warewulf/pull/2444) Default wwclient's WAREWULFCONF to the node's warewulf.conf ([#1920](https://github.com/warewulf/warewulf/issues/1920), on [v4.7.4](Release-v4.7.4))
 
 ## In flight
 
@@ -118,32 +120,36 @@ These pull requests are open on this milestone, grouped by what they deliver.
 **Images and nodes**
 
 - 🔄 [#2235](https://github.com/warewulf/warewulf/pull/2235) added machine-id: closes [#2234](https://github.com/warewulf/warewulf/issues/2234), with docs in [#1340](https://github.com/warewulf/warewulf/issues/1340).
-- 🔄 [#2043](https://github.com/warewulf/warewulf/pull/2043) Add xattr saving and restoration to images: closes [#730](https://github.com/warewulf/warewulf/issues/730).
+- 🔄 [#2043](https://github.com/warewulf/warewulf/pull/2043) Add xattr saving and restoration to images: closes [#730](https://github.com/warewulf/warewulf/issues/730), which moved to
+  [v4.9.0](Release-v4.9.0) on 2026-12-21. The PR is still on this milestone.
 - 🔄 [#2419](https://github.com/warewulf/warewulf/pull/2419) Extract the runtime overlay in wwclient through an os.Root (draft)
 
 **Distribution** (see [Distribution and platform support](Theme-Distribution-and-platform-support))
 
 - 🔄 [#2202](https://github.com/warewulf/warewulf/pull/2202) Add DEB packaging for Ubuntu: the first step towards [#867](https://github.com/warewulf/warewulf/issues/867).
-- 🔄 [#1919](https://github.com/warewulf/warewulf/pull/1919) add nfs-ganesha support
 
-**Other**
+**Project and tooling**
 
-- 🔄 [#1939](https://github.com/warewulf/warewulf/pull/1939) API for node power control: targets the `ciq-wwapi-additions` branch, not `main`.
+- 🔄 [#2428](https://github.com/warewulf/warewulf/pull/2428) Move PR reviewer checklist to actions
+- 🔄 [#2439](https://github.com/warewulf/warewulf/pull/2439) Replace golang.org/x/exp/maps with the standard library
+- 🔄 [#2443](https://github.com/warewulf/warewulf/pull/2443) tools: fix the deadcode check and update it for Go 1.27
+- [#2436](https://github.com/warewulf/warewulf/issues/2436) Record changelog entries as per-change fragments, and [#2437](https://github.com/warewulf/warewulf/issues/2437) Open backport PRs
+  automatically from a label: issues, no PRs yet.
 
 ## Planned, not yet started
 
 - **Secrets and `nodes.conf` safety:**
   - [#2389](https://github.com/warewulf/warewulf/issues/2389) Store SSH host keys in nodes.conf (resources) instead of /etc/warewulf/keys
-  - [#2324](https://github.com/warewulf/warewulf/issues/2324) nodes.conf is rewritten in place (non-atomically) and can be created world-readable
+  - [#2324](https://github.com/warewulf/warewulf/issues/2324) nodes.conf is rewritten in place (non-atomically) and can be created world-readable:
+    ✅ [#2421](https://github.com/warewulf/warewulf/pull/2421) made the write atomic, and new files 0600. Still open: keeping a backup,
+    locking ([#437](https://github.com/warewulf/warewulf/issues/437)), the Makefile's install mode, and writing `warewulf.conf` atomically.
   - [#437](https://github.com/warewulf/warewulf/issues/437) file locking on nodes.conf : ships with [#2324](https://github.com/warewulf/warewulf/issues/2324).
   - [#2323](https://github.com/warewulf/warewulf/issues/2323) IPMI password is passed through `sh -c`, exposed on the command line, and logged at debug
   - [#1963](https://github.com/warewulf/warewulf/issues/1963) ipmi password output should be obfuscated
 - **Network model:**
   - [#478](https://github.com/warewulf/warewulf/issues/478) support CIDR syntax as an alternative to netmask: an OpenHPC priority.
-  - [#451](https://github.com/warewulf/warewulf/issues/451) add first-class "network" concept: has no owner yet. v4.9.0 work depends on it.
+  - [#451](https://github.com/warewulf/warewulf/issues/451) add first-class "network" concept moved to [v4.9.0](Release-v4.9.0) on 2026-12-21.
 - **Overlays:**
-  - [#617](https://github.com/warewulf/warewulf/issues/617) cloud-init overlay
-  - [#2281](https://github.com/warewulf/warewulf/issues/2281) Optional manifest.yaml to define overlay file modes and ownership
   - [#525](https://github.com/warewulf/warewulf/issues/525) overlays don't replace symlink at target
 
 ## All open issues and PRs
@@ -161,52 +167,38 @@ These pull requests are open on this milestone, grouped by what they deliver.
 - [#1755](https://github.com/warewulf/warewulf/issues/1755) check that profiles, overlays, and images exist before setting them
 - [#1859](https://github.com/warewulf/warewulf/issues/1859) NetworkManger-wait-online.service does not wait until the node is fully online.
 - [#1871](https://github.com/warewulf/warewulf/issues/1871) NetworkManager overlay should create files named .nmconnection (🔄 PR [#2414](https://github.com/warewulf/warewulf/pull/2414))
-- [#1937](https://github.com/warewulf/warewulf/issues/1937) Bug Report and Feature Request
+- [#1937](https://github.com/warewulf/warewulf/issues/1937) Make the DHCP lease time configurable: the 120s lease renews mid-download and fails two-stage boot of large images
 - [#2050](https://github.com/warewulf/warewulf/issues/2050) Installing nvidia-driver:latest-dkms results in nm-wait-online-initrd.service timing out
 - [#2098](https://github.com/warewulf/warewulf/issues/2098) an improper root setting did not generate an error
 - [#2158](https://github.com/warewulf/warewulf/issues/2158) Infiniband non-deterministic MAC address handling - 2 (systemd.netname)
 - [#2242](https://github.com/warewulf/warewulf/issues/2242) Adding kernel args with commas cause it to separate in different args (🔄 PR [#2245](https://github.com/warewulf/warewulf/pull/2245))
 - [#2323](https://github.com/warewulf/warewulf/issues/2323) IPMI password is passed through `sh -c`, exposed on the command line, and logged at debug
-- [#2324](https://github.com/warewulf/warewulf/issues/2324) nodes.conf is rewritten in place (non-atomically) and can be created world-readable
+- [#2324](https://github.com/warewulf/warewulf/issues/2324) nodes.conf is rewritten in place (non-atomically) and can be created world-readable (partly fixed by ✅ [#2421](https://github.com/warewulf/warewulf/pull/2421))
 - [#2343](https://github.com/warewulf/warewulf/issues/2343) wwclient reports READY to systemd even when the initial runtime overlay fails to apply (🔄 PR [#2374](https://github.com/warewulf/warewulf/pull/2374))
 - [#2386](https://github.com/warewulf/warewulf/issues/2386) Validate numeric node fields (--partsize, etc.) when they are set (🔄 PR [#2409](https://github.com/warewulf/warewulf/pull/2409))
 
 **Features**
 
-- [#187](https://github.com/warewulf/warewulf/issues/187) hybrid node installer
-- [#250](https://github.com/warewulf/warewulf/issues/250) Support NFSv4 configuration
-- [#349](https://github.com/warewulf/warewulf/issues/349) Hybrid node filesystems
 - [#437](https://github.com/warewulf/warewulf/issues/437) file locking on nodes.conf 
-- [#451](https://github.com/warewulf/warewulf/issues/451) add first-class "network" concept
 - [#478](https://github.com/warewulf/warewulf/issues/478) support CIDR syntax as an alternative to netmask
 - [#560](https://github.com/warewulf/warewulf/issues/560) power should be a subcommand of wwctl node (🔄 PR [#2283](https://github.com/warewulf/warewulf/pull/2283))
-- [#617](https://github.com/warewulf/warewulf/issues/617) cloud-init overlay
-- [#730](https://github.com/warewulf/warewulf/issues/730) Preserve file capabilities when booting cluster node (🔄 PR [#2043](https://github.com/warewulf/warewulf/pull/2043))
 - [#737](https://github.com/warewulf/warewulf/issues/737) node list, etc --all argument is unintuitive
 - [#738](https://github.com/warewulf/warewulf/issues/738) All entities should be able to be copied
-- [#845](https://github.com/warewulf/warewulf/issues/845) Support importing a SIF directly into Warewulf
+- [#845](https://github.com/warewulf/warewulf/issues/845) Support importing a SIF directly into Warewulf (local files done by ✅ [#2285](https://github.com/warewulf/warewulf/pull/2285); ORAS remains)
 - [#867](https://github.com/warewulf/warewulf/issues/867) Debian and Ubuntu support
-- [#924](https://github.com/warewulf/warewulf/issues/924) add nodes to Warewulf by enumerating a switch
-- [#936](https://github.com/warewulf/warewulf/issues/936) rebase on dnsmasq
-- [#974](https://github.com/warewulf/warewulf/issues/974) redfish support
-- [#1079](https://github.com/warewulf/warewulf/issues/1079) explicit handling of overlay file ownership / permissions
 - [#1147](https://github.com/warewulf/warewulf/issues/1147) Support = and , in tag values in wwctl &lt;node\|profile&gt; set --tagadd
 - [#1225](https://github.com/warewulf/warewulf/issues/1225) show nodes using each overlay
 - [#1375](https://github.com/warewulf/warewulf/issues/1375) refactor fstab in overlays to use systemd mount targets
-- [#1479](https://github.com/warewulf/warewulf/issues/1479) ignore unrecognized sections in `nodes.conf`, but preserve them intact when updating the file
 - [#1576](https://github.com/warewulf/warewulf/issues/1576) better bool names
 - [#1662](https://github.com/warewulf/warewulf/issues/1662) wwctl upgrade should check for existing host, debug, wwinit, etc
 - [#1668](https://github.com/warewulf/warewulf/issues/1668) reboot after failed dracut boot attempt
-- [#1713](https://github.com/warewulf/warewulf/issues/1713) configurable host overlay
 - [#1714](https://github.com/warewulf/warewulf/issues/1714) wwctl version to output current paths
 - [#1959](https://github.com/warewulf/warewulf/issues/1959) Proposal for adding wwctl node identify to Warewulf using IPMI
 - [#1963](https://github.com/warewulf/warewulf/issues/1963) ipmi password output should be obfuscated
 - [#2069](https://github.com/warewulf/warewulf/issues/2069) additional options for log verbosity
 - [#2111](https://github.com/warewulf/warewulf/issues/2111) Add catchall pattern for hostlist
-- [#2226](https://github.com/warewulf/warewulf/issues/2226) Node-facing check for whether a reboot would change node state
 - [#2234](https://github.com/warewulf/warewulf/issues/2234) Handling /etc/machine-id (🔄 PR [#2235](https://github.com/warewulf/warewulf/pull/2235))
 - [#2243](https://github.com/warewulf/warewulf/issues/2243) Add NetworkCIDR(6) as a field in NetDev overlay templates (🔄 PR [#2246](https://github.com/warewulf/warewulf/pull/2246))
-- [#2281](https://github.com/warewulf/warewulf/issues/2281) Optional manifest.yaml to define overlay file modes and ownership
 - [#2310](https://github.com/warewulf/warewulf/issues/2310) Support UEFI HTTP boot over IPv6 and on aarch64, including chain-loading iPXE over HTTP
 - [#2334](https://github.com/warewulf/warewulf/issues/2334) Support viewing effective profiles configured for a node
 - [#2378](https://github.com/warewulf/warewulf/issues/2378) vault: encrypt secrets in overlay templates (🔄 PR [#2379](https://github.com/warewulf/warewulf/pull/2379))
@@ -220,6 +212,8 @@ These pull requests are open on this milestone, grouped by what they deliver.
 - [#2093](https://github.com/warewulf/warewulf/issues/2093) simplify wwctl power to one command (🔄 PR [#2283](https://github.com/warewulf/warewulf/pull/2283))
 - [#2179](https://github.com/warewulf/warewulf/issues/2179) Replace the current yaml.v3 package with a maintained option (🔄 PR [#2215](https://github.com/warewulf/warewulf/pull/2215))
 - [#2312](https://github.com/warewulf/warewulf/issues/2312) merge template formatting between overlay and server (🔄 PR [#2373](https://github.com/warewulf/warewulf/pull/2373))
+- [#2436](https://github.com/warewulf/warewulf/issues/2436) Record changelog entries as per-change fragments
+- [#2437](https://github.com/warewulf/warewulf/issues/2437) Open backport PRs automatically from a label
 
 **Documentation**
 
@@ -228,8 +222,7 @@ These pull requests are open on this milestone, grouped by what they deliver.
 
 **Pull requests without a linked issue in this milestone**
 
-- 🔄 [#1919](https://github.com/warewulf/warewulf/pull/1919) add nfs-ganesha support
-- 🔄 [#1939](https://github.com/warewulf/warewulf/pull/1939) API for node power control
+- 🔄 [#2043](https://github.com/warewulf/warewulf/pull/2043) Add xattr saving and restoration to images: closes [#730](https://github.com/warewulf/warewulf/issues/730), now on [v4.9.0](Release-v4.9.0)
 - 🔄 [#2113](https://github.com/warewulf/warewulf/pull/2113) added formated output for node list (draft)
 - 🔄 [#2161](https://github.com/warewulf/warewulf/pull/2161) RenderResult and RenderPass template functions (draft)
 - 🔄 [#2202](https://github.com/warewulf/warewulf/pull/2202) Add DEB packaging for Ubuntu (draft)
@@ -237,6 +230,9 @@ These pull requests are open on this milestone, grouped by what they deliver.
 - 🔄 [#2240](https://github.com/warewulf/warewulf/pull/2240) Add support to customize hostname's network suffixes in /etc/hosts
 - 🔄 [#2350](https://github.com/warewulf/warewulf/pull/2350) feat(dnsmasq): UEFI HTTP boot over IPv6 with http boot: ipxe
 - 🔄 [#2419](https://github.com/warewulf/warewulf/pull/2419) Extract the runtime overlay in wwclient through an os.Root (draft)
+- 🔄 [#2428](https://github.com/warewulf/warewulf/pull/2428) Move PR reviewer checklist to actions
+- 🔄 [#2439](https://github.com/warewulf/warewulf/pull/2439) Replace golang.org/x/exp/maps with the standard library
+- 🔄 [#2443](https://github.com/warewulf/warewulf/pull/2443) tools: fix the deadcode check and update it for Go 1.27
 
 ## Stakeholder priorities
 
@@ -246,7 +242,7 @@ what each stakeholder needs from the release.
 | Stakeholder | Priority | Status |
 |---|---|---|
 | CIQ | Split host overlays | ✅ [#2280](https://github.com/warewulf/warewulf/pull/2280) |
-| CIQ | SIF image import | ✅ [#2285](https://github.com/warewulf/warewulf/pull/2285) |
+| CIQ | SIF image import | ✅ [#2285](https://github.com/warewulf/warewulf/pull/2285) (local files; ORAS import is still open in [#845](https://github.com/warewulf/warewulf/issues/845)) |
 | CIQ | Secure system overlays | ✅ [#2289](https://github.com/warewulf/warewulf/pull/2289) |
 | CIQ | Fix single-stage boot | No issue yet |
 | CIQ | Automatic overlay rebuilds | [#2104](https://github.com/warewulf/warewulf/issues/2104), currently on [v5.0](Release-v5.0) |
@@ -265,20 +261,21 @@ what each stakeholder needs from the release.
   - [#1147](https://github.com/warewulf/warewulf/issues/1147) and [#1963](https://github.com/warewulf/warewulf/issues/1963): small, and fix user-visible problems.
   - [#2378](https://github.com/warewulf/warewulf/issues/2378) / [#2379](https://github.com/warewulf/warewulf/pull/2379) and [#2389](https://github.com/warewulf/warewulf/issues/2389): secrets handling that belongs with the
     `nodes.conf` safety work.
+- **Scope reduced (2026-12-21):** [#187](https://github.com/warewulf/warewulf/issues/187), [#349](https://github.com/warewulf/warewulf/issues/349), [#451](https://github.com/warewulf/warewulf/issues/451), [#617](https://github.com/warewulf/warewulf/issues/617), [#730](https://github.com/warewulf/warewulf/issues/730), [#924](https://github.com/warewulf/warewulf/issues/924), [#936](https://github.com/warewulf/warewulf/issues/936),
+  [#974](https://github.com/warewulf/warewulf/issues/974), [#1079](https://github.com/warewulf/warewulf/issues/1079), [#1479](https://github.com/warewulf/warewulf/issues/1479), [#2226](https://github.com/warewulf/warewulf/issues/2226) and [#2281](https://github.com/warewulf/warewulf/issues/2281), and the PRs [#1919](https://github.com/warewulf/warewulf/pull/1919) and [#1939](https://github.com/warewulf/warewulf/pull/1939), moved to
+  [v4.9.0](Release-v4.9.0).
+- **Closed:** [#1713](https://github.com/warewulf/warewulf/issues/1713) (configurable host overlay) as done by ✅ [#2280](https://github.com/warewulf/warewulf/pull/2280), and [#250](https://github.com/warewulf/warewulf/issues/250)
+  (NFSv4) because exports are in `warewulf.conf` and mounts in `nodes.conf`.
+  [#845](https://github.com/warewulf/warewulf/issues/845) stays open for importing SIF from ORAS.
 - **LEAP 15** remains a build target on v4.7.x only (TSC, 4 November 2026).
   `main` builds for LEAP 16 ([#2380](https://github.com/warewulf/warewulf/pull/2380)).
 
 ## Open questions
 
-- **Scope.** This milestone has 66 open issues and 19 open PRs about ten
-  weeks before its due date. Which features are committed, and which
-  move to [v4.9.0](Release-v4.9.0)? When is the feature freeze, and when is
-  `rc1`?
+- **Scope.** After 14 items moved to [v4.9.0](Release-v4.9.0), this milestone
+  has 54 open issues and 22 open PRs, about ten weeks before its due date.
+  Is that the committed scope? When is the feature freeze, and when is `rc1`?
 - **Automatic overlay rebuilds** ([#2104](https://github.com/warewulf/warewulf/issues/2104)) is a CIQ v4.8.0 priority, but it is
   on [v5.0](Release-v5.0). Should it move here?
 - **Single-stage boot** is a CIQ priority with no issue. What is broken, and
   who files it?
-- [#845](https://github.com/warewulf/warewulf/issues/845) (SIF import) is still open, though [#2285](https://github.com/warewulf/warewulf/pull/2285) merged. Can it close?
-- [#1713](https://github.com/warewulf/warewulf/issues/1713) (configurable host overlay) looks done by [#2280](https://github.com/warewulf/warewulf/pull/2280). Can it close?
-- [#936](https://github.com/warewulf/warewulf/issues/936) (rebase on dnsmasq) conflicts with the plan for an internal DHCP
-  service. See [Native network services](Theme-Native-network-services).

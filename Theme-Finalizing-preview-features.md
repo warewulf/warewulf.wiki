@@ -1,6 +1,6 @@
 # Theme: Finalizing preview features
 
-> Last reviewed: 2026-12-19 · [Feature status in the docs](https://github.com/warewulf/warewulf/blob/main/userdocs/getting-started/feature-status.rst)
+> Last reviewed: 2026-12-21 · [Feature status in the docs](https://github.com/warewulf/warewulf/blob/main/userdocs/getting-started/feature-status.rst)
 
 ## Goal
 

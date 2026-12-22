@@ -1,6 +1,6 @@
 # v5.0
 
-> [Milestone](https://github.com/warewulf/warewulf/milestone/21) · [Open issues](https://github.com/warewulf/warewulf/issues?q=is%3Aopen+is%3Aissue+milestone%3Av5.0) · [Open PRs](https://github.com/warewulf/warewulf/pulls?q=is%3Aopen+is%3Apr+milestone%3Av5.0) · Due: not set · Last reviewed: 2026-12-19
+> [Milestone](https://github.com/warewulf/warewulf/milestone/21) · [Open issues](https://github.com/warewulf/warewulf/issues?q=is%3Aopen+is%3Aissue+milestone%3Av5.0) · [Open PRs](https://github.com/warewulf/warewulf/pulls?q=is%3Aopen+is%3Apr+milestone%3Av5.0) · Due: not set · Last reviewed: 2026-12-21
 
 The next major release. v5.0 is where Warewulf may break compatibility:
 - Preview features become stable.
@@ -16,11 +16,11 @@ The 6 May 2026 meeting split them into **pre**, things to land before v5, and
 | Item | Where it is |
 |---|---|
 | Split host overlays | ✅ [#2280](https://github.com/warewulf/warewulf/pull/2280) ([v4.8.0](Release-v4.8.0)) |
-| Import images from SIF | ✅ [#2285](https://github.com/warewulf/warewulf/pull/2285) ([v4.8.0](Release-v4.8.0)) |
+| Import images from SIF | ✅ [#2285](https://github.com/warewulf/warewulf/pull/2285) ([v4.8.0](Release-v4.8.0)); ORAS import still open in [#845](https://github.com/warewulf/warewulf/issues/845) |
 | Secure system overlays | ✅ [#2289](https://github.com/warewulf/warewulf/pull/2289) ([v4.8.0](Release-v4.8.0)) |
 | Better server and node security | ✅ [#2136](https://github.com/warewulf/warewulf/pull/2136) TPM; see [Security and secrets](Theme-Security-and-secrets) |
 | Fix single-stage boot | No issue yet |
-| cloud-init | [#617](https://github.com/warewulf/warewulf/issues/617) ([v4.8.0](Release-v4.8.0)) |
+| cloud-init | [#617](https://github.com/warewulf/warewulf/issues/617) ([v4.9.0](Release-v4.9.0)) |
 | Automatic overlay rebuilds | [#2104](https://github.com/warewulf/warewulf/issues/2104) (this milestone) |
 | Better resource editing | [#1785](https://github.com/warewulf/warewulf/issues/1785) ([v4.9.0](Release-v4.9.0)), [#2106](https://github.com/warewulf/warewulf/issues/2106) (this milestone) |
 

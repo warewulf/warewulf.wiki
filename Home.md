@@ -26,12 +26,12 @@ releases. For user documentation, see <https://warewulf.org/docs/>.
 
 | Release | Due | Focus |
 |---|---|---|
-| [v4.7.3](Release-v4.7.3) | 2026-12-16 (past due) | Bug fixes, including a regression from v4.7.1; waiting on final backports |
+| [v4.7.3](Release-v4.7.3) | 2026-12-16 (past due) | Bug fixes, including a regression from v4.7.1; all fixes on `v4.7.x`, waiting on the release PR and the behaviour-change audit |
 | [v4.7.4](Release-v4.7.4) | 2027-02-16 | Last v4.7.x release: networking, boot and overlay fixes |
 | [v4.8.0](Release-v4.8.0) | 2027-02-26 | Security (TPM, secure overlays, secrets), host overlay split, SIF images, HTTP boot |
 | [v4.8.1](Release-v4.8.1) | 2027-04-30 | Bug fixes |
 | [v4.8.2](Release-v4.8.2) | 2027-06-30 | Last v4.8.x release |
-| [v4.9.0](Release-v4.9.0) | 2027-08-31 | Internal DHCP and TFTP, network model, CLI list editing |
+| [v4.9.0](Release-v4.9.0) | 2027-08-31 | Internal DHCP and TFTP, network model, CLI list editing, cloud-init; scope moved from v4.8.0 |
 | [v5.0](Release-v5.0) | not set | Finalize preview features, remove deprecated interfaces |
 | [Future](Future) | | Deferred: valid, but not scheduled |
 

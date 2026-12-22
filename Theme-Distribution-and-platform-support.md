@@ -1,6 +1,6 @@
 # Theme: Distribution and platform support
 
-> Last reviewed: 2026-12-19 · [Open build issues](https://github.com/warewulf/warewulf/issues?q=is%3Aopen+label%3Abuild)
+> Last reviewed: 2026-12-21 · [Open build issues](https://github.com/warewulf/warewulf/issues?q=is%3Aopen+label%3Abuild)
 
 ## Goal
 
@@ -19,7 +19,7 @@ track the same distributions.
 
 - [#1809](https://github.com/warewulf/warewulf/issues/1809) missing ipxe in debian quickstart (when built from source on debian 12 x86_64)
 - [#2088](https://github.com/warewulf/warewulf/issues/2088) Update EL install from source docs to fix warewulf.conf path and python3-devel dependency
-- [#1920](https://github.com/warewulf/warewulf/issues/1920) `make install` generated `wwclient` looks for `/usr/local/etc` prefix config in nodes; overlay has `/etc`
+- [#1920](https://github.com/warewulf/warewulf/issues/1920) `make install` generated `wwclient` looks for `/usr/local/etc` prefix config in nodes; overlay has `/etc`: fixed on `main` by ✅ [#2444](https://github.com/warewulf/warewulf/pull/2444), to backport
 - LEAP 15 remains a build target on v4.7.x only (TSC, 4 November 2026).
 
 **[v4.8.0](Release-v4.8.0)**
@@ -35,13 +35,14 @@ track the same distributions.
     packaged install should not use `/usr/local`.
 - [#1248](https://github.com/warewulf/warewulf/issues/1248) 75-vnfs_fixes doesn't work on leap
 - [#1046](https://github.com/warewulf/warewulf/issues/1046) There should be no firewalld warewulf service after uninstall
-- 🔄 [#1919](https://github.com/warewulf/warewulf/pull/1919) add nfs-ganesha support
-- [#250](https://github.com/warewulf/warewulf/issues/250) Support NFSv4 configuration
+- [#250](https://github.com/warewulf/warewulf/issues/250) Support NFSv4 configuration: closed on 2026-12-21. Exports are configured in
+  `warewulf.conf` and mounts in `nodes.conf`.
 
 **[v4.9.0](Release-v4.9.0)**
 
 - [#1100](https://github.com/warewulf/warewulf/issues/1100) arm builds during tagged releases
 - [#2084](https://github.com/warewulf/warewulf/issues/2084) Follow the recommended dracut module ordering for out-of-tree modules
+- 🔄 [#1919](https://github.com/warewulf/warewulf/pull/1919) add nfs-ganesha support: moved from v4.8.0
 
 ## Decisions
 

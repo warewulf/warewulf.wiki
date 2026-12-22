@@ -1,6 +1,6 @@
 # Theme: wwctl and node data
 
-> Last reviewed: 2026-12-19 · [Open node issues](https://github.com/warewulf/warewulf/issues?q=is%3Aopen+label%3Anode)
+> Last reviewed: 2026-12-21 · [Open node issues](https://github.com/warewulf/warewulf/issues?q=is%3Aopen+label%3Anode)
 
 ## Goal
 
@@ -20,6 +20,7 @@ becoming unmanageable.
 
 - [#2021](https://github.com/warewulf/warewulf/issues/2021) ERROR: failed to reload warewulfd: fork/exec /usr/sbin/service: no such file or directory
 - [#2274](https://github.com/warewulf/warewulf/issues/2274) wwctl upgrade config removes fields from warewulf.conf
+- [#2449](https://github.com/warewulf/warewulf/issues/2449) Discovery stays blocked in memory after a failed save of nodes.conf
 - [#1786](https://github.com/warewulf/warewulf/issues/1786) wwctl node list shows &lt;nil&gt; rather than -- for empty ip address: fixed on `main` by ✅ [#2398](https://github.com/warewulf/warewulf/pull/2398), to backport
 
 **[v4.8.0](Release-v4.8.0)**
@@ -39,7 +40,6 @@ becoming unmanageable.
 - [#737](https://github.com/warewulf/warewulf/issues/737) node list, etc --all argument is unintuitive
 - [#738](https://github.com/warewulf/warewulf/issues/738) All entities should be able to be copied
 - [#1576](https://github.com/warewulf/warewulf/issues/1576) better bool names
-- [#1479](https://github.com/warewulf/warewulf/issues/1479) ignore unrecognized sections in `nodes.conf`, but preserve them intact when updating the file
 - [#437](https://github.com/warewulf/warewulf/issues/437) file locking on nodes.conf 
 - [#258](https://github.com/warewulf/warewulf/issues/258) implicit use of `wwid` as hardware address
 - [#1714](https://github.com/warewulf/warewulf/issues/1714) wwctl version to output current paths
@@ -61,6 +61,8 @@ becoming unmanageable.
 - [#1494](https://github.com/warewulf/warewulf/issues/1494) add wwctl &lt;node\|profile&gt; list --fields
 - [#1608](https://github.com/warewulf/warewulf/issues/1608) Make `wwctl [node\|profile\|image\|overlay] list` more script friendly.
 - [#1403](https://github.com/warewulf/warewulf/issues/1403) Add option to export with profiles resolved
+- [#1479](https://github.com/warewulf/warewulf/issues/1479) ignore unrecognized sections in `nodes.conf`, but preserve them intact when updating the file: moved from v4.8.0
+- [#2427](https://github.com/warewulf/warewulf/issues/2427) Proposal: align `wwctl` output and help with a written CLI guideline
 
 **[v5.0](Release-v5.0)**
 

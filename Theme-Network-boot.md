@@ -1,6 +1,6 @@
 # Theme: Network boot
 
-> Last reviewed: 2026-12-19 · [Open bootloader issues](https://github.com/warewulf/warewulf/issues?q=is%3Aopen+label%3Abootloader)
+> Last reviewed: 2026-12-21 · [Open bootloader issues](https://github.com/warewulf/warewulf/issues?q=is%3Aopen+label%3Abootloader)
 
 ## Goal
 

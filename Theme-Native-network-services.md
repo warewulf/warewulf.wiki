@@ -1,6 +1,6 @@
 # Theme: Native network services
 
-> Last reviewed: 2026-12-19 · [Open network issues](https://github.com/warewulf/warewulf/issues?q=is%3Aopen+label%3Anetwork)
+> Last reviewed: 2026-12-21 · [Open network issues](https://github.com/warewulf/warewulf/issues?q=is%3Aopen+label%3Anetwork)
 
 ## Goal
 
@@ -52,6 +52,7 @@ getting fixes:
 - [#2388](https://github.com/warewulf/warewulf/issues/2388) internal TFTP service
 - [#1815](https://github.com/warewulf/warewulf/issues/1815) generate a warning when node IPs overlap the DHCP range: may become moot without a pool.
 - [#1760](https://github.com/warewulf/warewulf/issues/1760) add official support for a adding netdevs from a profile to dhcp config
+- [#936](https://github.com/warewulf/warewulf/issues/936) rebase on dnsmasq: moved from v4.8.0. See the open questions.
 
 **[v5.0](Release-v5.0)**
 
@@ -66,8 +67,8 @@ getting fixes:
 
 ## Open questions
 
-- **[#936](https://github.com/warewulf/warewulf/issues/936) (rebase on dnsmasq):** close it in favour of [#2151](https://github.com/warewulf/warewulf/issues/2151), or keep it
-  until internal DHCP ships?
+- **[#936](https://github.com/warewulf/warewulf/issues/936) (rebase on dnsmasq):** now on v4.9.0 with [#2151](https://github.com/warewulf/warewulf/issues/2151). Close it in
+  favour of [#2151](https://github.com/warewulf/warewulf/issues/2151), or keep it until internal DHCP ships?
 - **Discovery:** how are unknown nodes handled without a pool? For example,
   for `wwctl node` discovery workflows.
 - **Deprecation:** when are dhcpd and tftpd support deprecated? v4.9.0 with

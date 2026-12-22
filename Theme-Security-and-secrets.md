@@ -1,6 +1,6 @@
 # Theme: Security and secrets
 
-> Last reviewed: 2026-12-19 · [Open security issues](https://github.com/warewulf/warewulf/issues?q=is%3Aopen+label%3Asecurity)
+> Last reviewed: 2026-12-21 · [Open security issues](https://github.com/warewulf/warewulf/issues?q=is%3Aopen+label%3Asecurity)
 
 ## Goal
 
@@ -30,7 +30,9 @@ REST API is a separate future request, [#1988](https://github.com/warewulf/warew
 - [#2389](https://github.com/warewulf/warewulf/issues/2389) Store SSH host keys in nodes.conf (resources) instead of /etc/warewulf/keys
   - By default, keys are generated in the `default` profile. `--profile` and
     `--node` (mutually exclusive) target somewhere else.
-- [#2324](https://github.com/warewulf/warewulf/issues/2324) nodes.conf is rewritten in place (non-atomically) and can be created world-readable
+- [#2324](https://github.com/warewulf/warewulf/issues/2324) nodes.conf is rewritten in place (non-atomically) and can be created world-readable:
+  ✅ [#2421](https://github.com/warewulf/warewulf/pull/2421) made the write atomic, and new files 0600 (also in [v4.7.3](Release-v4.7.3)). Still
+  open: keeping a backup, locking ([#437](https://github.com/warewulf/warewulf/issues/437)), the Makefile's install mode, and `warewulf.conf`.
 - [#437](https://github.com/warewulf/warewulf/issues/437) file locking on nodes.conf 
 - [#2323](https://github.com/warewulf/warewulf/issues/2323) IPMI password is passed through `sh -c`, exposed on the command line, and logged at debug
 - [#1963](https://github.com/warewulf/warewulf/issues/1963) ipmi password output should be obfuscated
