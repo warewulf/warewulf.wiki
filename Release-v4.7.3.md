@@ -1,24 +1,26 @@
 # v4.7.3
 
-> [Milestone](https://github.com/warewulf/warewulf/milestone/30) · [Open issues](https://github.com/warewulf/warewulf/issues?q=is%3Aopen+is%3Aissue+milestone%3Av4.7.3) · [Open PRs](https://github.com/warewulf/warewulf/pulls?q=is%3Aopen+is%3Apr+milestone%3Av4.7.3) · Due: 2026-12-16 · Last reviewed: 2026-12-21
+> **Released** as [v4.7.3](https://github.com/warewulf/warewulf/releases/tag/v4.7.3) on 2026-12-22. Everything listed here shipped in that release.
+
+> [Milestone](https://github.com/warewulf/warewulf/milestone/30) (closed) · [Release notes](https://warewulf.org/docs/v4.7.x/release/v4.7.3.html) · Released: 2026-12-22 · Last reviewed: 2026-12-22
 
 A bug-fix release on the v4.7.x line. Its main purpose is to fix a regression
 that v4.7.1 introduced in provisioned file systems ([#2333](https://github.com/warewulf/warewulf/issues/2333)), along with a few
 fixes for boot and for templates producing broken output. It has since grown
 into a broader patch release, with fixes for boot, overlays, `wwclient` and the
-documentation.
+documentation, and two security fixes.
 
-## Status
+## Release
 
-- **Past due.** The milestone was due 2026-12-16, and v4.7.3 is not yet
-  released. 38 of its 40 issues and PRs are closed. Every fix is now on
-  `v4.7.x`.
-- **Waiting on:**
-  - 🔄 [#2442](https://github.com/warewulf/warewulf/pull/2442) v4.7.3 release (draft): the changelog, release notes, and a note on
-    advisory GHSA-p2xf-r6jw-65ph for sites still on v4.7.1 or earlier.
-  - [#2438](https://github.com/warewulf/warewulf/issues/2438) Behavior-change audit for v4.7.3: decide whether any of the
-    changes below need adjusting before release.
-- **On `v4.7.x`:**
+- **Released 2026-12-22**, six days after the milestone's due date. All 43 of
+  its issues and PRs are closed.
+- **Release PRs:**
+  - ✅ [#2442](https://github.com/warewulf/warewulf/pull/2442) v4.7.3 release: the changelog, release notes, and a note on
+    advisory [GHSA-p2xf-r6jw-65ph](https://github.com/warewulf/warewulf/security/advisories/GHSA-p2xf-r6jw-65ph) for sites still on v4.7.1 or earlier.
+  - ✅ [#2455](https://github.com/warewulf/warewulf/pull/2455) Describe the v4.7.3 security fixes in the release notes.
+  - ✅ [#2456](https://github.com/warewulf/warewulf/pull/2456) v4.7.3 release (v4.7.x): [#2442](https://github.com/warewulf/warewulf/pull/2442) and [#2455](https://github.com/warewulf/warewulf/pull/2455) cherry-picked onto
+    `v4.7.x` for tagging.
+- **Backported to `v4.7.x`:**
   - ✅ [#2391](https://github.com/warewulf/warewulf/pull/2391) Backport v4.7.3 fixes: the first batch, with [#2370](https://github.com/warewulf/warewulf/pull/2370) ([#1962](https://github.com/warewulf/warewulf/issues/1962)),
     [#2359](https://github.com/warewulf/warewulf/pull/2359) ([#2228](https://github.com/warewulf/warewulf/issues/2228)), [#2342](https://github.com/warewulf/warewulf/pull/2342) ([#2326](https://github.com/warewulf/warewulf/issues/2326)), [#2371](https://github.com/warewulf/warewulf/pull/2371) ([#2357](https://github.com/warewulf/warewulf/issues/2357)) and
     [#2365](https://github.com/warewulf/warewulf/pull/2365) ([#1336](https://github.com/warewulf/warewulf/issues/1336)).
@@ -26,7 +28,23 @@ documentation.
   - ✅ [#2435](https://github.com/warewulf/warewulf/pull/2435) Backport more v4.7.3 fixes: the second batch, with every fix
     merged on `main` listed below.
 - **When backporting, edit `CHANGELOG.md` on `v4.7.x` directly.**
-  Cherry-picking from `main` also pulls in `main`'s Unreleased section.
+  Cherry-picking from `main` also pulls in `main`'s Unreleased section, even
+  when Git reports no conflict.
+
+## Security
+
+Both were reported by WATARU KOKUBO. Their fixes were merged from the
+advisories onto `main` and `v4.7.x`, and the advisories were published with
+the release. CVE IDs have been requested but not yet assigned.
+
+- ✅ [GHSA-mxgx-q2j2-cqc6](https://github.com/warewulf/warewulf/security/advisories/GHSA-mxgx-q2j2-cqc6) (high) Concurrent node discovery: concurrent
+  unauthenticated discovery requests could empty `nodes.conf` or crash
+  `warewulfd`. A discoverable node with an asset key is now discovered only by
+  a request that presents the key.
+- ✅ [GHSA-4ffv-4hfj-8f87](https://github.com/warewulf/warewulf/security/advisories/GHSA-4ffv-4hfj-8f87) (medium) Hardware addresses in non-canonical form: a
+  node could be discovered under a hardware address that broke the DHCP
+  configuration. Hardware addresses are now stored and rendered in lower-case,
+  colon-separated form.
 
 ## Merged on `main` for this release
 
@@ -37,7 +55,8 @@ These are on `main`, and reached `v4.7.x` with ✅ [#2435](https://github.com/wa
 - ✅ [#2372](https://github.com/warewulf/warewulf/pull/2372) Install GRUB under the filename shim expects on aarch64 ([#2306](https://github.com/warewulf/warewulf/issues/2306)):
   on `v4.7.x` already, through [#2406](https://github.com/warewulf/warewulf/pull/2406)
 - ✅ [#2408](https://github.com/warewulf/warewulf/pull/2408) Restore the legacy dracut root argument for initramfs ([#2099](https://github.com/warewulf/warewulf/issues/2099))
-- ✅ [#2429](https://github.com/warewulf/warewulf/pull/2429) Unmount wwinit's extra file systems before switch_root ([#2333](https://github.com/warewulf/warewulf/issues/2333))
+- ✅ [#2429](https://github.com/warewulf/warewulf/pull/2429) Unmount wwinit's extra file systems before switch_root ([#2333](https://github.com/warewulf/warewulf/issues/2333),
+  [#2423](https://github.com/warewulf/warewulf/issues/2423))
 
 **Overlays and provisioning**
 
@@ -63,11 +82,6 @@ These are on `main`, and reached `v4.7.x` with ✅ [#2435](https://github.com/wa
 - ✅ [#2417](https://github.com/warewulf/warewulf/pull/2417) Document what TLS protects in provisioning
 - ✅ [#2418](https://github.com/warewulf/warewulf/pull/2418) Document wwclient's test mode and its limits
 
-## Open issues and PRs
-
-- [#2438](https://github.com/warewulf/warewulf/issues/2438) Behavior-change audit for v4.7.3
-- 🔄 [#2442](https://github.com/warewulf/warewulf/pull/2442) v4.7.3 release (draft)
-
 ## Decisions
 
 - [#2242](https://github.com/warewulf/warewulf/issues/2242) (`--kernelargs` split on commas) and its PR [#2245](https://github.com/warewulf/warewulf/pull/2245) moved to
@@ -80,16 +94,15 @@ These are on `main`, and reached `v4.7.x` with ✅ [#2435](https://github.com/wa
 - [#1530](https://github.com/warewulf/warewulf/issues/1530) and [#2308](https://github.com/warewulf/warewulf/issues/2308) moved to [v4.7.4](Release-v4.7.4).
 - [#2337](https://github.com/warewulf/warewulf/pull/2337) ([#2089](https://github.com/warewulf/warewulf/issues/2089)) moved to [v4.8.0](Release-v4.8.0): stopping boot when a
   `wwinit.d` script fails is a behaviour change, not a patch fix ([#2438](https://github.com/warewulf/warewulf/issues/2438)).
+- The behaviour-change audit ([#2438](https://github.com/warewulf/warewulf/issues/2438)) closed with [#2394](https://github.com/warewulf/warewulf/pull/2394)'s upgrade warning
+  ([#2441](https://github.com/warewulf/warewulf/pull/2441)) and an upgrade note in the release notes. It also found that
+  [#2421](https://github.com/warewulf/warewulf/pull/2421)'s stricter `nodes.conf` saving is a behaviour change, which the
+  release notes describe.
+- [#2423](https://github.com/warewulf/warewulf/issues/2423) (two-stage boot ignored `mount_options`) moved here from
+  [v4.7.4](Release-v4.7.4) and closed: [#2429](https://github.com/warewulf/warewulf/pull/2429) fixed it.
 - From [#2411](https://github.com/warewulf/warewulf/pull/2411), only the `wwctl overlay edit` fix is backported. The change to
   error wrapping across Warewulf ([#2314](https://github.com/warewulf/warewulf/issues/2314)) ships in
   [v4.8.0](Release-v4.8.0).
-
-## Open questions
-
-- [#2438](https://github.com/warewulf/warewulf/issues/2438): [#2394](https://github.com/warewulf/warewulf/pull/2394) now honours `start_mib` in disk layouts. ✅ [#2441](https://github.com/warewulf/warewulf/pull/2441)
-  makes `wwctl upgrade nodes` warn about it, and the release notes in
-  [#2442](https://github.com/warewulf/warewulf/pull/2442) lead with an upgrade note. Is that enough to close the audit?
-- When does v4.7.3 ship, now that it is past its due date?
 
 ## Related themes
 
